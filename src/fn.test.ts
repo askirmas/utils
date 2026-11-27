@@ -1,8 +1,12 @@
 import {
   deanon,
   idfn,
+  invoke,
   nop,
-  renameFn
+  nopPromise,
+  pipe,
+  renameFn,
+  trueFn
 } from "./fn";
 
 describe(renameFn.name, () => {
@@ -29,9 +33,32 @@ describe(deanon.name, () => {
   ).name).toBe("named"))
 })
 
-it(nop.name, () => expect(nop(1)).toBe(undefined))
+it(nop.name, () => expect(nop(1, 2, 3)).toBe(undefined))
+it(nopPromise.name, async () => {
+  const prom = nopPromise(1, 2, 3)
+  expect({
+    "isProm": prom instanceof Promise,
+    "return": await prom
+  }).toStrictEqual({
+    "isProm": true,
+    "return": undefined,
+  })
+})
 
 it(idfn.name, () => {
   const x = {}
   expect(idfn(x)).toBe(x)
 })
+
+it(trueFn.name, () => expect(trueFn()).toBe(true))
+
+it(invoke.name, () => expect(invoke(
+  () => 1
+)).toBe(1))
+
+it(pipe.name, () => expect(pipe(
+  1,
+  x => ({"x": x + 1}),
+  obj => `${obj.x}`,
+  str => +str
+)).toBe(2))

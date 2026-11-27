@@ -1,4 +1,4 @@
-import type { falsy, Fn } from "./ts-utils.types";
+import type { Fn } from "./ts-utils.types";
 
 const {defineProperty} = Object
 
@@ -6,12 +6,7 @@ export {
   deanon,
   idfn,
   invoke,
-  isDefined,
-  isNotNull,
-  isNull,
-  isTruthy,
   nop,
-  nop2,
   nopPromise,
   pipe,
   renameFn,
@@ -34,36 +29,6 @@ function nop() {}
 
 /** Identical function */
 function idfn<T>(source: T) {return source}
-
-
-/** @example
- * ```typescript
- * const: number[] = [undefined, 1].filter(isTruthy)
- * ```
- */
-// TODO move to primitive
-function isTruthy<T>(x: T): x is Exclude<T, falsy> {
-  return !!x
-}
-
-// TODO move to primitive
-function isDefined<T>(source: T): source is Exclude<T, undefined> {
-  return source !== undefined
-}
-
-// TODO move to primitive
-function isNull(source: any): source is null {
-  return source === null
-}
-
-// TODO move to primitive
-function isNotNull<T>(source: T): source is Exclude<T, null> {
-  return source !== null
-}
-
-function nop2() {
-  return nop
-}
 
 function trueFn() {
   return true
