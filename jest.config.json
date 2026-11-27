@@ -1,4 +1,6 @@
 {
+  "preset": "ts-jest",
+  "testEnvironment": "node",
   "collectCoverage": true,
   "coverageThreshold": {
     "global": {
@@ -8,8 +10,21 @@
       "lines": 100
     }
   },
-  "preset": "ts-jest",
-  "testEnvironment": "node",
+  "collectCoverageFrom": [
+    "src/**/*.{ts,tsx,js,jsx}"
+  ],
+  "coveragePathIgnorePatterns": [
+    "/node_modules/",
+    "/coverage/",
+    "/.*\\.d\\.ts"
+  ],
+  "rootDir": ".",  
+  "testMatch": [
+    "<rootDir>/src/**/*.spec.js",
+    "<rootDir>/src/**/*.test.js",
+    "<rootDir>/src/**/*.spec.ts",
+    "<rootDir>/src/**/*.test.ts"
+  ],  
   "bail": 1,
   "verbose": true
 }

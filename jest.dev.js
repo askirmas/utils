@@ -9,6 +9,7 @@ for (let a = argv.length; a-->0;) {
   patterns.push(`<rootDir>/**/${pattern}*`)
 }
 
-config.collectCoverageFrom = patterns
+if (patterns.length)
+  config.collectCoverageFrom = patterns
 // coveragePathIgnorePatterns.push(`!patterns`)
 module.exports = config
