@@ -3,7 +3,7 @@ import {
   sort
 } from "./array";
 import { durate } from "./durate";
-import { idfn } from "./function";
+import { idfn } from "./fn";
 import { expectInRange } from "./jest";
 
 beforeEach(() => gc!())

@@ -3,7 +3,7 @@ import {
   idfn,
   nop,
   renameFn
-} from "./function";
+} from "./fn";
 
 describe(renameFn.name, () => {
   it("anon", () => expect(renameFn(
