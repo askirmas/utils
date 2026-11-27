@@ -49,7 +49,7 @@ function trajectorySet(
 
       lastProp = prop
     }
-  } catch (e) {
+  } catch (e) /* istanbul ignore next */ {
     debugger
     throw e
   }
@@ -76,7 +76,8 @@ function trajectoryGet(
 
   while (step = parser.exec(traj)) {
     const prop = step[1]
-    pointer = pointer[prop]
+    pointer = prop === "$" ? pointer[pointer.length - 1]
+    : pointer[prop]
 
     if (!pointer || typeof pointer !== "object")
       return pointer

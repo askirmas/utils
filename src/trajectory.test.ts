@@ -1,6 +1,14 @@
-import { trajectorySet, trajectorySetMany } from "./trajectory";
+import { trajectoryGet, trajectorySet, trajectorySetMany } from "./trajectory";
 
 describe(trajectorySet.name, () => {
+  describe("exceptions", () => {
+    it("empty trajectory", () => expect(() => trajectorySet(
+      {},
+      "",
+      1
+    )).toThrow())
+  })
+
   it("simple single", () => expect(trajectorySet(
     {},
     "a/b/c", 1
@@ -71,4 +79,27 @@ describe(trajectorySetMany.name, () => {
       {"b": 2},
     ]
   }))
+})
+
+describe(trajectoryGet.name, () => {
+  it("example first", () => expect(trajectoryGet(
+    {"a": [{"b": 1}, {"b": 2}]},
+    "a/0"
+  )).toStrictEqual(
+    {"b": 1}
+  ))
+
+  it("example with last ($)", () => expect(trajectoryGet(
+    {"a": [{"b": 1}, {"b": 2}]},
+    "a/$"
+  )).toStrictEqual(
+    {"b": 2}
+  ))  
+
+  it("absent", () => expect(trajectoryGet(
+    {"a": [{"b": 1}, {"b": 2}]},
+    "b/c"
+  )).toStrictEqual(
+    undefined
+  ))    
 })
