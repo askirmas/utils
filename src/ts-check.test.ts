@@ -1,4 +1,4 @@
-import type { IfSame } from "./ts-swiss.types";
+import type { IfSame } from "./ts-utils.types";
 
 export {
   tsIsSame

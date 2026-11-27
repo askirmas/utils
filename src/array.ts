@@ -1,12 +1,12 @@
 import type {
   Dict,
   Fn
-} from "./ts-swiss.types"
+} from "./ts-utils.types"
 
 export {
+  comparer,
   fill,
-  sort,
-  comparer
+  sort
 }
 
 function fill<T>(length: number, producer: T & (

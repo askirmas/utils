@@ -1,5 +1,5 @@
 import { HashedStore } from "./hashed_store";
-import type { Id } from "./ts-swiss.types";
+import type { Id } from "./ts-utils.types";
 
 describe(HashedStore.name, () => {
   type ItemId = Id<"item">

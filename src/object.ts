@@ -1,7 +1,7 @@
 import type {
   Dict,
   SubKeys
-} from "./ts-swiss.types"
+} from "./ts-utils.types"
 
 const {isArray} = Array
 

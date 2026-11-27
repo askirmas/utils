@@ -1,5 +1,5 @@
 import { performance } from "perf_hooks"
-import type { Dict } from "./ts-swiss.types"
+import type { Dict } from "./ts-utils.types"
 
 type DurationStat = {
   /** Started */
@@ -16,13 +16,13 @@ type DurationStat = {
 
 const {now} = performance
 
-export type {
-  DurationStat
-}
 export {
   durate,
   start,
   stop
+}
+export type {
+  DurationStat
 }
 
 function durate(n = now) {

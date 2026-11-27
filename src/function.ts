@@ -1,12 +1,12 @@
-import type { Fn } from "./ts-swiss.types";
+import type { Fn } from "./ts-utils.types";
 
 const {defineProperty} = Object
 
 export {
-  nop,
+  deanon,
   idfn,
-  renameFn,
-  deanon
+  nop,
+  renameFn
 };
 
 function renameFn<F extends Fn>(name: string, fn: F) {

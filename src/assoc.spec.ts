@@ -9,7 +9,7 @@ import { expectInRange } from "./jest"
 import type {
   Dict,
   Entry
-} from "./ts-swiss.types"
+} from "./ts-utils.types"
 
 let gced = 0
 

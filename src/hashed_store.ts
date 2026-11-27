@@ -1,4 +1,4 @@
-import type { Arg0 } from "./ts-swiss.types"
+import type { Arg0 } from "./ts-utils.types"
 
 export class HashedStore<T, Id, H> {
   protected store = new Map<H, Map<Id, T>>() 
