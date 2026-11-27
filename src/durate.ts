@@ -14,8 +14,6 @@ type DurationStat = {
   "M": number
 }
 
-const {now} = performance
-
 export {
   durate,
   start,
@@ -23,6 +21,10 @@ export {
 }
 export type {
   DurationStat
+}
+
+function now() {
+  return performance.now()
 }
 
 function durate(n = now) {

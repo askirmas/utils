@@ -10,7 +10,7 @@ describe(durate.name, () => {
   })
 
   it("performance", () => {
-    const end = durate(performance.now)
+    const end = durate(() => performance.now())
     , duration = end()
 
     expect(duration).toBeLessThan(1)

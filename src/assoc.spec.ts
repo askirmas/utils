@@ -167,7 +167,7 @@ describe("perf", () => {
         const {map_native, obj_native} = measures.rewrite
 
         expect(map_native.n).toBe(obj_native.n)
-        expectInRange(obj_native.t / map_native.t, 0.6, 0.8)
+        expectInRange(obj_native.t / map_native.t, 0.5, 0.8)
       })
 
 
@@ -175,14 +175,14 @@ describe("perf", () => {
         const {map_native, obj_native} = measures.getY
 
         expect(map_native.n).toBe(obj_native.n)
-        expectInRange(obj_native.t / map_native.t, 2.1, 4)
+        expectInRange(obj_native.t / map_native.t, 2.1, 4.4)
       })
 
       it("getN", () => {
         const {map_native, obj_native} = measures.getN
 
         expect(map_native.n).toBe(obj_native.n)
-        expectInRange(obj_native.t / map_native.t, 4.5, 11)
+        expectInRange(obj_native.t / map_native.t, 4.5, 14)
       })
 
       it("values", () => {

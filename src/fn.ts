@@ -41,18 +41,22 @@ function idfn<T>(source: T) {return source}
  * const: number[] = [undefined, 1].filter(isTruthy)
  * ```
  */
+// TODO move to primitive
 function isTruthy<T>(x: T): x is Exclude<T, falsy> {
   return !!x
 }
 
+// TODO move to primitive
 function isDefined<T>(source: T): source is Exclude<T, undefined> {
   return source !== undefined
 }
 
+// TODO move to primitive
 function isNull(source: any): source is null {
   return source === null
 }
 
+// TODO move to primitive
 function isNotNull<T>(source: T): source is Exclude<T, null> {
   return source !== null
 }
