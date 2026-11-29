@@ -1,10 +1,9 @@
+import { durate } from "../durate";
+import { idfn } from "../fn";
+import { expectInRange } from "../jest";
 import {
-  fill,
-  sort
-} from "./array";
-import { durate } from "./durate";
-import { idfn } from "./fn";
-import { expectInRange } from "./jest";
+  fill
+} from "./fill";
 
 beforeEach(() => gc!())
 
@@ -107,24 +106,4 @@ describe(Array.prototype.map, () => {
       expect(native).toBeLessThan(manual)  
     })
   }
-})
-
-describe(sort.name, () => {
-  it("demo", () => expect(sort(
-    [
-      {"key": "a", "value": 1, "id": 3},
-      {"key": "b", "value": 2, "id": 4},
-      {"key": "b", "value": 2, "id": 2},
-      {"key": "a", "value": 3, "id": 1},
-    ],
-    {
-      "key": 1,
-      "value": -1
-    }
-  )).toStrictEqual([
-    {"key": "a", "value": 3, "id": 1},
-    {"key": "a", "value": 1, "id": 3},
-    {"key": "b", "value": 2, "id": 4},
-    {"key": "b", "value": 2, "id": 2},
-  ]))
 })

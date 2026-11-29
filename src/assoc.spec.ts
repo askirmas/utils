@@ -1,5 +1,5 @@
 import { randomBytes } from "crypto"
-import { fill } from "./array"
+import { fill } from "./array/fill"
 import type { DurationStat } from "./durate"
 import {
   start,
