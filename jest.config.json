@@ -25,6 +25,5 @@
     "<rootDir>/src/**/*.spec.ts",
     "<rootDir>/src/**/*.test.ts"
   ],  
-  "bail": 1,
   "verbose": true
 }

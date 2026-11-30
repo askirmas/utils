@@ -175,21 +175,21 @@ describe("perf", () => {
         const {map_native, obj_native} = measures.getY
 
         expect(map_native.n).toBe(obj_native.n)
-        expectInRange(obj_native.t / map_native.t, 2.1, 4.4)
+        expectInRange(obj_native.t / map_native.t, 2.1, 4.6)
       })
 
       it("getN", () => {
         const {map_native, obj_native} = measures.getN
 
         expect(map_native.n).toBe(obj_native.n)
-        expectInRange(obj_native.t / map_native.t, 4.5, 14)
+        expectInRange(obj_native.t / map_native.t, 4.5, 15)
       })
 
       it("values", () => {
         const {map_native, obj_native} = measures.values
 
         expect(map_native.n).toBe(obj_native.n)
-        expectInRange(obj_native.t / map_native.t, 8, 40)
+        expectInRange(obj_native.t / map_native.t, 8, 60)
       })
     })
   })

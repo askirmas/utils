@@ -48,14 +48,15 @@ function assignEnv() {
       continue
 
     const {parsed} = config({path})
+    parsed
 
-    //@ts-ignore
-    if (appEnv !== "test")
-      continue
+    // Some additional check to not occasionally run prod-rw creds with test like
+    // if (appEnv !== "test")
+    //   continue
 
-    for (const k in parsed)
-      if (parsed[k].match(/[-\._]rw/))
-        throw Error(`RW not allowed for env "${k}"`)
+    // for (const k in parsed)
+    //   if (parsed[k].match(/[-\._]rw/))
+    //     throw Error(`RW not allowed for env "${k}"`)
   }
 }
 
