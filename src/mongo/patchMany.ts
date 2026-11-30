@@ -2,12 +2,17 @@ import { AnyBulkWriteOperation, ObjectId } from "mongodb";
 import { deleteUndefined } from "../object/deleteUndefined";
 import { isEmptyObject } from "../object/isEmptyObject";
 import type { AnyObject } from "../ts-utils.types";
+import { FILTER_NOTHING } from "./const";
 import { bulkWrite } from "./ops/bulkWrite";
 import type { CollectionWriteable } from "./types";
 
 export {
   patchMany
 };
+
+const deleteNothingStage = {
+  "deleteMany": {"filter": FILTER_NOTHING}
+} as const satisfies AnyBulkWriteOperation<{"_id": ObjectId}>
 
 /**
  * - create: `{...data}`
@@ -28,18 +33,19 @@ async function* patchMany<
   // projection? 
   opPrefix?: string // TODO pick from 'common.trace'
 ) {
+  const SINGLE_OP = true
+
   // extend op
   const opVal = `${new ObjectId()}`
   , op = !opPrefix ? opVal : `${opPrefix}:${patchMany.name}:${opVal}`
   , deleteIds: Item[IdKey][] = []
-  , bulkOps: AnyBulkWriteOperation<Item>[] = [
-    // TODO Consider as first item {"deleteMany": {
-    //   "filter": {
-    //     ...common,
-    //     [idKey]: {"$in": deleteIds}
-    //   }
-    // }}
-  ]
+  , deleteStage = {"deleteMany": {"filter": {
+    ...common,
+    [idKey]: {"$in": deleteIds}
+  }}}
+  , bulkOps: AnyBulkWriteOperation<Item>[] = SINGLE_OP
+  ? [deleteStage]
+  : []
 
   const {length} = items
 
@@ -83,15 +89,23 @@ async function* patchMany<
     bulkOps.push(bulkOp)
   }
 
-  if (deleteIds.length)
-    await coll.deleteMany({
-      ...common,
-      [idKey]: {"$in": deleteIds}
-    }, {
-      "comment": op,
-    })
+  if (deleteIds.length) {
+    if (!SINGLE_OP)
+      await coll.deleteMany({
+        ...common,
+        [idKey]: {"$in": deleteIds}
+      }, {
+        "comment": op,
+      })
+  } else {
+    if (SINGLE_OP)
+      bulkOps[0] = deleteNothingStage
+  }
 
-  if (bulkOps.length)
+  if (
+    bulkOps.length
+    - +SINGLE_OP
+  )
     await bulkWrite(coll, bulkOps, {
       "comment": op,
     })
