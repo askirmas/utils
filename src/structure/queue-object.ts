@@ -34,6 +34,7 @@ function makeObjectQueue<T extends AnyObject, E = null>(
     },
     shift,
     push,
+    // TODO `pushMany([])`, `pushFrom(*)`
     clear,
     next: shift,
     return: clear,
@@ -55,7 +56,19 @@ function makeObjectQueue<T extends AnyObject, E = null>(
     return $return as T
   }
 
-  function push(next: T) {
+  function push(): typeof onEmpty
+  function push(..._: T[]): ReturnType<typeof pushOne>
+  function push(..._: T[]) {
+    const {length} = arguments
+
+    let last: ReturnType<typeof pushOne>|typeof onEmpty = onEmpty
+    for (let a = 0; a < length; a++) 
+      last = pushOne(arguments[a])
+
+    return last
+  }
+
+  function pushOne(next: T) {
     tail = head === undefined
     ? head = next //as IteratorYieldResult<T>
     : tail![nextKey] = next // as IteratorYieldResult<T>

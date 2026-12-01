@@ -25,14 +25,20 @@ describe(makeObjectQueue.name, () => {
     null
   ))
 
+  it(`0.2 ${queue.push.name} nothing`, () => expect(
+    queue.push()
+  ).toBe(
+    null
+  ))  
+
   it(`1.0 ${queue.push.name} one and only`, () => {
-    const pushedResp = items.map(item => queue.push(item))
+    const pushedResp = queue.push(...items)
 
     expect({
       pushedResp,
       queue,
     }).toStrictEqual({
-      "pushedResp": items.map((_, i) => 1 + i),
+      "pushedResp": items.length,
       "queue": expect.objectContaining({
         "length": items.length,
         "size": items.length,
