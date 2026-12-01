@@ -3,6 +3,7 @@ import type { Fn } from "./ts-utils.types";
 const {defineProperty} = Object
 
 export {
+  arg2,
   deanon,
   idfn,
   invoke,
@@ -29,6 +30,8 @@ function nop() {}
 
 /** Identical function */
 function idfn<T>(source: T) {return source}
+
+function arg2<T>(_: any, arg2: T) {return arg2}
 
 function trueFn() {
   return true

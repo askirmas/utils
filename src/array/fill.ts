@@ -4,6 +4,8 @@ export {
   fill,
 }
 
+function fill<T>(length: number, producer: (index: number, arr: T[]) => T): T[]
+function fill<T>(length: number, filler: T): T[]
 function fill<T>(length: number, producer: T & (
   Exclude<T, Fn> 
   | (T extends (i: number, arr: Array<infer R>) => infer R ? (i: number, arr: R[]) => R : never)
