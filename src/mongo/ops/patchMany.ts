@@ -1,10 +1,10 @@
 import { AnyBulkWriteOperation, ObjectId } from "mongodb";
-import { deleteUndefined } from "../object/deleteUndefined";
-import { isEmptyObject } from "../object/isEmptyObject";
-import type { AnyObject } from "../ts-utils.types";
+import { deleteUndefined } from "../../object/deleteUndefined";
+import { isEmptyObject } from "../../object/isEmptyObject";
+import type { AnyObject } from "../../ts-utils.types";
+import type { CollectionWriteable } from "../types";
+import { bulkWrite } from "./bulkWrite";
 import { FILTER_NOTHING } from "./const";
-import { bulkWrite } from "./ops/bulkWrite";
-import type { CollectionWriteable } from "./types";
 
 export {
   patchMany
