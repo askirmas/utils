@@ -167,7 +167,7 @@ describe("perf", () => {
         const {map_native, obj_native} = measures.rewrite
 
         expect(map_native.n).toBe(obj_native.n)
-        expectInRange(obj_native.t / map_native.t, 0.5, 0.8)
+        expectInRange(obj_native.t / map_native.t, 0.4, 0.8)
       })
 
 

@@ -1,9 +1,9 @@
 import { fill } from "../array/fill";
-import { sleep } from "../async";
 import { toArray } from "../async/toArray";
 import { idfn, invoke } from "../fn";
 import { iterToNop } from "./asyncToNop";
 import { Channel, makeChannel } from "./channel";
+import { sleep } from "./sleep";
 
 describe(makeChannel.name, () => {
   describe("Basic", () => {
