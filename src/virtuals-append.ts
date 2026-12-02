@@ -141,8 +141,15 @@ function wrap(fn: Fn, k: string) {
     )
 
     locker.add(k)
-    
-    const v = fn.call(this, val)
+
+    let res = undefined
+    , rej = undefined
+
+    try {
+      res = fn.call(this, val)
+    } catch (err) {
+      rej = err
+    }
 
     if (self[lock] === null)
       return 
@@ -155,7 +162,10 @@ function wrap(fn: Fn, k: string) {
       self[lock] = undefined
     }
 
-    return v
+    if (rej)
+      throw rej
+    else
+      return res
   }
 }
 
