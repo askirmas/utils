@@ -14,8 +14,8 @@ import type {
   Arg1,
   DeepReadonly,
   Dict,
+  jsonPrimitive,
   JsonSchema,
-  primitive,
   Schema2Ts
 } from "./ts-utils.types";
 
@@ -210,7 +210,7 @@ function validate<Schema extends JsonSchema & Omit<Arg0<Ajv["validate"]>, "$asyn
 function pushErrors(
   store: Dict<Dict<{
     "ids": Set<string|number>
-    "values"?: Set<primitive>
+    "values"?: Set<jsonPrimitive>
   }>>,
   errors: Array<{
     "schemaPath": string
@@ -219,7 +219,7 @@ function pushErrors(
     "data"?: unknown
   }>,
   id: string|number,
-  isSensitive?: (probe: primitive) => boolean
+  isSensitive?: (probe: jsonPrimitive) => boolean
 ) {
   const {length} = errors
 

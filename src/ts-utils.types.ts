@@ -15,7 +15,7 @@ export type ReKey<S, M extends {[s in keyof S]?: string}> = {
 
 export type Entry<S extends Dict> = {[k in keyof S]: [k, S[k]]}[keyof S]
 
-export type primitive = undefined|null|boolean|number|string|void
+export type jsonPrimitive = undefined|null|boolean|number|string|void
 export type falsy = undefined|null|false|0|""|void
 export type NonFalsy<T> = Exclude<T, falsy>
 // TODO Conider intead of string - `declare const kind: unique symbol`
@@ -72,8 +72,8 @@ export type Mutate<Source, Target> = Target & {
   [k in Exclude<keyof Source, keyof Target>]?: never|Source[k]
 }
 
-export type ExtractObject<T> = Exclude<T, primitive|Fn|readonly any[]>
-export type ExtractNonObject<T> = Extract<T, primitive|Fn|readonly any[]>
+export type ExtractObject<T> = Exclude<T, jsonPrimitive|Fn|readonly any[]>
+export type ExtractNonObject<T> = Extract<T, jsonPrimitive|Fn|readonly any[]>
 
 export type OneOf2<T1, T2> = ExtractNonObject<T1>
 | ExtractNonObject<T2>
@@ -494,7 +494,7 @@ export type Intersect<T1 extends AnyObject, T2 extends AnyObject>
 & Pick<T2, Extract<keyof T2, keyof T1>>
 
 export type Leaves<T, Delimiter extends string = ".">
-= T extends primitive ? never
+= T extends jsonPrimitive ? never
 : T extends readonly (infer R)[] ? Leaves<R, Delimiter>
 : T extends AnyObject ? { [K in keyof T]:
   // Extract<K, string>
@@ -520,8 +520,8 @@ export type Paths<T, Delimiter extends string = ".">
 = (T extends readonly (infer R)[] ? Paths<R, Delimiter> : never)
 | (T extends Dict & infer D ? {[k in string & keyof D]:
   k
-  | Ever<Exclude<D[k], primitive>,
-    `${k}${Delimiter}${Paths<Exclude<D[k], primitive>, Delimiter>}`
+  | Ever<Exclude<D[k], jsonPrimitive>,
+    `${k}${Delimiter}${Paths<Exclude<D[k], jsonPrimitive>, Delimiter>}`
   >
 }[string & keyof D] : never)
 

@@ -1,16 +1,17 @@
-import type { falsy, primitive } from "./ts-utils.types";
+import type { falsy, jsonPrimitive } from "./ts-utils.types";
 
 export {
   isDefined,
   isNotNull,
   isNull,
   isTruthy,
-  isPrimitive
+  isJsonPrimitive
 };
 
-/** @example
+/**
+ * @example
  * ```typescript
- * const: number[] = [undefined, 1].filter(isTruthy)
+ * const arr: number[] = [undefined, 1].filter(isTruthy)
  * ```
  */
 
@@ -30,11 +31,8 @@ function isNotNull<T>(source: T): source is Exclude<T, null> {
   return source !== null
 }
 
-/** Json primitive */
-function isPrimitive<T>(x: T): x is Extract<T, primitive> {
-  if (
-    !x
-  )
+function isJsonPrimitive<T>(x: T): x is Extract<T, jsonPrimitive> {
+  if (x === null)
     return true
 
   const $type = typeof x
