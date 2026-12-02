@@ -45,6 +45,9 @@ function trajectorySet<
   traj: string,
   value: any
 ) {
+  if (value === undefined)
+    throw Error("Value should be defined")
+
   return trajectory(source, traj, value)
 }
 
@@ -89,6 +92,12 @@ function trajectory(
         ? pointer.length - (isGetMode ? 1 : 0)
         : lastProp
         
+        if (
+          key === "constructor"
+          || key === "__proto__"
+          || key === "prototype"
+        )
+          throw Error(`Don't pollute "${key}"`)
         let next = pointer[key]
 
         if (isGetMode) {

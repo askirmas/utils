@@ -2,10 +2,12 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": false,
-    "sourceMap": false,
-    "declaration": true
+    "sourceMap": true,
+    "declaration": true,
+    "outDir": "dist",
   },
   "exclude": [
-    "**/**.test.**"
+    "**/**.test.**",
+    "**/**.spec.**"
   ]
 }

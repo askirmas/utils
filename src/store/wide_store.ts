@@ -43,9 +43,8 @@ export class WideStore<T, K extends keyof T> {
     const leafKey = keys[stop]
     , has = pointer.has(leafKey)
 
-    if (has)
+    if (!has)
       this._size++
-    
 
     if (force || !has)
       pointer.set(leafKey, obj)

@@ -1,6 +1,6 @@
 import type { Fn } from "./types/fn.types";
 
-const {defineProperty} = Object
+const {defineProperty: $defineProperty} = Object
 
 export {
   arg2,
@@ -16,7 +16,7 @@ export {
 
 function renameFn<F extends Fn>(name: string, fn: F) {
   // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/name#inferred_function_names
-  return defineProperty(fn, "name", {
+  return $defineProperty(fn, "name", {
     "value": name
   })
 }
