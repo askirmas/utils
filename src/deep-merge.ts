@@ -18,6 +18,7 @@ function deepMerge<Source>(source: Source, patch: Shredded<Source>): Source {
   , isPatch = true
 
   for (const key in source) {
+    //@ts-expect-error Type 'Shredded<Source>' is not assignable to type 'object'
     if (!(key in patch && patch[key] !== undefined)) {
       merged[key] = source[key]
       isPatch = false
@@ -42,6 +43,7 @@ function deepMerge<Source>(source: Source, patch: Shredded<Source>): Source {
   }
 
   for (const key in patch) {
+    //@ts-expect-error Type 'Source' is not assignable to type 'object'.
     if (key in source)
       continue
 

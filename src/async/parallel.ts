@@ -1,6 +1,6 @@
 import type { StreamOptions } from "stream"
 import { Done, DoneIterable } from "../iter/const"
-import type { Arg0, Return } from "../ts-utils.types"
+import type { Arg0, Return } from "../types/fn.types"
 import { assignAsyncSymbol } from "./async-symbol"
 import { makeChannel } from "./channel"
 import { closeCursor } from "./cursor-close"
@@ -49,7 +49,10 @@ function parallel<T>(
   function close(err?: Arg0<typeof stop>) {
     if (!closing) {
       closing = true
-      Promise.allSettled(cursors.map(c => closeCursor(c)))
+      Promise.allSettled(cursors.map(c => closeCursor(
+        //@ts-expect-error //TODO how?!  Types of property 'close' are incompatible. Type 'undefined' is not assignable to type '() => any' 
+        c
+      )))
       stop(err)
     }
 
@@ -93,7 +96,10 @@ function parallel<T>(
       err ||= e
       await close(err)
     } finally {
-      await closeCursor(cursor)
+      await closeCursor(
+        //@ts-expect-error //TODO huh...
+        cursor
+      )
     }
 
     count--

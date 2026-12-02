@@ -1,6 +1,7 @@
 import { Done } from "../iter/const";
 import { makeObjectQueue } from "../structure/queue-object";
-import type { AnyObject, Fn } from "../ts-utils.types";
+import type { AnyObject } from "../ts-utils.types";
+import type { Fn } from "../types/fn.types";
 import { assignAsyncSymbol } from "./async-symbol";
 
 export {

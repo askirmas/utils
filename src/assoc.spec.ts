@@ -138,7 +138,6 @@ describe("perf", () => {
             case "obj_native":
               start(m, name)
               for (const key in source)
-                //@ts-expect-error
                 val = source[key]
               stop(m, name)
               break

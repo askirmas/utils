@@ -74,9 +74,8 @@ function trajectory(
   , lastProp: undefined|string
   , step: ReturnType<typeof parser.exec>
 
-  // TODO Consider leading `/+`
-  // if (traj[0] === "/")
-  //   parser.lastIndex = 1
+  if (traj[0] === "/")
+    parser.lastIndex = 1
 
   let lastIndex = -1
   try {

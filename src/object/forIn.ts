@@ -1,4 +1,5 @@
-import type { Dict, Nullable } from "../ts-utils.types"
+import type { Dict } from "../ts-utils.types"
+import type { Nullable } from "../types/primitive.types"
 
 export {
   forIn,

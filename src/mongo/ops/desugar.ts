@@ -4,10 +4,10 @@ import { isPureObject } from "../../object/isPureObject"
 import type {
   AnyObject,
   EmptyObject,
-  Ever,
   Query,
   SelectParams
 } from "../../ts-utils.types"
+import type { Ever } from "../../types/never.types"
 
 export {
   desugarForFind,

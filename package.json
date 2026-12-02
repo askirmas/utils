@@ -11,7 +11,8 @@
     "precompile": "rm -rf dist",
     "build": "npm run compile",
     "prebuild": "npm run test",
-    "jest": "node --expose-gc $(npx which jest) --runInBand --logHeapUsage"
+    "jest": "node --expose-gc $(npx which jest) --runInBand --logHeapUsage",
+    "tsc": "tsc"
   },
   "repository": {
     "type": "git",

@@ -1,4 +1,4 @@
-import type { falsy, jsonPrimitive } from "./ts-utils.types";
+import type { falsy, jsonPrimitive } from "./types/primitive.types";
 
 export {
   isDefined,

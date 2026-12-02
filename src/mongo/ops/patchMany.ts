@@ -42,7 +42,8 @@ async function* patchMany<
   , deleteStage = {"deleteMany": {"filter": {
     ...common,
     [idKey]: {"$in": deleteIds}
-  }}}
+  } as typeof common & {[k in typeof idKey]: {"$in": typeof deleteIds}}
+  }}
   , bulkOps: AnyBulkWriteOperation<Item>[] = SINGLE_OP
   ? [deleteStage]
   : []
@@ -61,12 +62,13 @@ async function* patchMany<
     )
 
     if (isEmptyObject(data)) {
-      deleteIds.push(id)
+      id && deleteIds.push(id)
       continue
     }
 
     const bulkOp: AnyBulkWriteOperation<Item> = {
       "updateOne": {
+        //@ts-expect-error Due to `[idKey]`
         "filter": id === undefined ? {"_id": {"$exists": false}}
         : {
           ...common,
@@ -74,6 +76,7 @@ async function* patchMany<
         },
         "update": {
           // currentDate or NOW
+          //@ts-expect-error Due to `[idKey]`
           "$set": deleteUndefined({
             ...common,
             ...data,
@@ -91,12 +94,16 @@ async function* patchMany<
 
   if (deleteIds.length) {
     if (!SINGLE_OP)
-      await coll.deleteMany({
-        ...common,
-        [idKey]: {"$in": deleteIds}
-      }, {
-        "comment": op,
-      })
+      
+      await coll.deleteMany(
+        //@ts-expect-error Due to `[idKey]`
+        {
+          ...common,
+          [idKey]: {"$in": deleteIds}
+        },
+        {
+          "comment": op,
+        })
   } else {
     if (SINGLE_OP)
       bulkOps[0] = deleteNothingStage
@@ -111,6 +118,7 @@ async function* patchMany<
     })
 
   const cursor = coll.find(
+    //@ts-expect-error TODO Require
     {"_op": op},
     {
       "sort": {"_i": 1},

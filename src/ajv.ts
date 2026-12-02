@@ -10,14 +10,13 @@ import traverse from "json-schema-traverse";
 import { trueFn } from "./fn";
 import { trajectorySet } from "./trajectory";
 import type {
-  Arg0,
-  Arg1,
   DeepReadonly,
   Dict,
-  jsonPrimitive,
   JsonSchema,
   Schema2Ts
 } from "./ts-utils.types";
+import type { Arg0, Arg1 } from "./types/fn.types";
+import type { jsonPrimitive } from "./types/primitive.types";
 
 export {
   ajvOpts,

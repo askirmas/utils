@@ -76,8 +76,9 @@ function abortize<C extends Cursor<any>>(signal: AbortSignal, cursor: C) {
     //@ts-ignore in Node v16
     signal.removeEventListener("abort", aborting)
     return closeCursor(
+      //@ts-expect-error //TODO Types of property 'close' are incompatible. Type 'undefined' is not assignable to type '() => any'
       cursor,
-      // TODO arg0 here
+      // TODO Consider arg0 here
     )
   }
 

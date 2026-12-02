@@ -1,3 +1,7 @@
+import type { Fn } from "./types/fn.types"
+import type { Ever, IfNever } from "./types/never.types"
+import type { jsonPrimitive } from "./types/primitive.types"
+
 export type SubKeys<T1, T2> = {
   [K in Extract<keyof T1, keyof T2>]: T1[K] extends T2[K] ? K : never
 }[Extract<keyof T1, keyof T2>]
@@ -15,9 +19,6 @@ export type ReKey<S, M extends {[s in keyof S]?: string}> = {
 
 export type Entry<S extends Dict> = {[k in keyof S]: [k, S[k]]}[keyof S]
 
-export type jsonPrimitive = undefined|null|boolean|number|string|void
-export type falsy = undefined|null|false|0|""|void
-export type NonFalsy<T> = Exclude<T, falsy>
 // TODO Conider intead of string - `declare const kind: unique symbol`
 export type Id<EntityName extends string, Base = string> = Base & {["__entity_key__"]: EntityName}
 
@@ -42,10 +43,6 @@ export type Merge<Source, Extension extends {[S in keyof Source]?: unknown}>
 export type ItemOf<A> = Exclude<A, any[]>
 | (Extract<A, any[]> extends Array<infer T> ? T : never)
 
-export type Fn<A extends any[] = any[], R = any> = (...args: A) => R
-export type Return<F extends Fn> = Awaited<ReturnType<F>>
-export type IfReturn<F> = Ever<Return<Extract<F, Fn>>>
-
 export type Itered<I extends AsyncIterable<any>> = I extends AsyncIterable<infer T> ? T : I extends Iterable<infer T> ? T : never
 export type MaybeIterable<I extends AsyncIterable<any>> = I extends AsyncIterable<infer T> ? T[] : I extends Iterable<infer T> ? T[] : I
 export type AnyIterable<T> = AnyOf2<Iterable<T>, AsyncIterable<T>>
@@ -53,12 +50,6 @@ export type AnyIterable<T> = AnyOf2<Iterable<T>, AsyncIterable<T>>
 export type Dict<V = unknown, K extends string = string> = {[k in K]: V}
 export type DictRO<V = unknown, K extends string = string> = {readonly [k in K]: V}
 export type ReadonlyDict<V = unknown, K extends string = string> = {readonly [k in K]: V}
-
-export type Arg<N extends number, F extends Fn> = Parameters<F>[N]
-export type Arg0<F extends Fn> = Parameters<F>[0]
-export type Arg1<F extends Fn> = Parameters<F>[1]
-export type Arg2<F extends Fn> = Parameters<F>[2]
-export type Arg3<F extends Fn> = Parameters<F>[3]
 
 export type Part<T> = {[K in keyof T]: undefined | T[K]}
 export type PartSub<T> = {[K in keyof T]?: T[K]}
@@ -103,8 +94,6 @@ export type AnyOf<Ts extends any[]> = Ts extends [infer T1, infer T2, ...infer T
 export type OneOf<Ts extends any[]> = Ts extends [infer T1, infer T2, ...infer Tail]
 ? OneOf2<T1, OneOf<[T2, ...Tail]>>
 : Ts[number]
-
-export type Nullable<T = never> = T | null | undefined
 
 export type Project<Schema> = {[k in "_id"|keyof Schema]?: 0|1}
 export type ProjectDeep<Schema> = {[k in keyof Schema]?: null
@@ -169,11 +158,6 @@ export type Promisable<T> = T | Promise<T>
 export type EmptyObject = Record<never, never>
 export type AnyObject = Record<string, any>
 export type AnyReadonlyObject = {readonly [k: string]: any}
-
-export type Ever<If, Then = If, Else = never> = [If] extends [never] ? Else : Then
-export type IfNever<MaybeNever, Else = never> = Ever<MaybeNever, MaybeNever, Else>
-
-export type IfKnown<If, Then = If, Else = never> = [unknown] extends [If] ? Else : Then
 
 export type DeepPartial<T> = T extends AnyObject ? {[K in keyof T]?: DeepPartial<T[K]>} : T
 

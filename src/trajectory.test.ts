@@ -18,15 +18,17 @@ describe(trajectorySet.name, () => {
 
   it("simple single", () => expect(trajectorySet(
     {} satisfies Item,
-    "o/n/l", 1
+    "o/n", {"l": 1}
   )).toStrictEqual({
     "o": {"n": {"l": 1}}
   } satisfies Item))
 
-  it("starts with / - error", () => expect(() => trajectorySet(
+  it("leading /", () => expect(trajectorySet(
     {} satisfies Item,
     "/o/n/l", 1
-  )).toThrow())
+  )).toStrictEqual({
+    "o": {"n": {"l": 1}}
+  } satisfies Item))
 
   it("single with array", () => expect(trajectorySet(
     {} satisfies Item,
@@ -125,10 +127,10 @@ describe(trajectoryGet.name, () => {
     undefined
   ))
 
-  it("leading '/' is error", () => expect(() => trajectoryGet(
+  it("leading '/'", () => expect(trajectoryGet(
     {"a": {"b": 1}},
     "/a/b"
-  )).toThrow())  
+  )).toBe(1))
 
   it("a//b", () => expect(() => trajectoryGet(
     {"a": {"b": 1}},

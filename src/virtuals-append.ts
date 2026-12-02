@@ -1,4 +1,7 @@
-import type { AnyObject, Arg2, falsy, Fn } from "./ts-utils.types"
+import type { AnyObject } from "./ts-utils.types"
+import type { Arg2, Fn } from "./types/fn.types"
+import type { falsy } from "./types/primitive.types"
+
 
 export {
   appendVirtuals,

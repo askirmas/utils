@@ -1,4 +1,4 @@
-import type { Fn } from "./ts-utils.types";
+import type { Fn } from "./types/fn.types";
 
 const {defineProperty} = Object
 
