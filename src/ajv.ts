@@ -149,6 +149,7 @@ const ajvOpts: Options = {
   "coerceTypes": true
 })
 
+/** Mutates schema */
 //@ts-expect-error
 const validateWithCoerce: typeof validate = function() {
   const schema = injectCleanup(arguments[0])
@@ -160,12 +161,15 @@ const validateWithCoerce: typeof validate = function() {
   )
 }
 
+const cleanupInjected = Symbol("cleanup")
+
 function injectCleanup(schema: any) {
   traverse(schema, {
     cb(schema, path, parent) {
       if (
         schema
         && typeof schema === "object"
+        && !(cleanupInjected in schema)
         //@ts-expect-error
         && isCleanupAppliable(schema)
       ) {
@@ -173,6 +177,9 @@ function injectCleanup(schema: any) {
           {"const": "", [cleanUpCmd]: true},
           schema
         ]}
+
+        //@ts-expect-error
+        schema[cleanupInjected] = true
 
         try {
           trajectorySet(parent, path, wrapped)
