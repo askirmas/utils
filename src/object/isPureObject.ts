@@ -9,8 +9,14 @@ const {
 } = Object
 
 function isPureObject<T>(source: T): source is ExtractObject<T> {
-  return source !== null
-  && typeof source === "object"
-  // Better than is array - same used in `isEmptyObject`
-  && $getPrototypeOf(source).constructor === Object
+  if (!source || typeof source !== "object")
+    return false
+
+  const proto = $getPrototypeOf(source)
+  if (!proto)
+    return true
+  const {constructor} = proto
+
+  return constructor === Object
+  || constructor === null
 }
