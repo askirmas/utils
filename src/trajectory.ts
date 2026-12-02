@@ -7,6 +7,23 @@ export {
 };
 
 const numberRegex = /^[0-9]+$/
+, {isArray: $isArray} = Array
+
+// TODO
+// type OwnKeys<T>
+// = (T extends any[] ? number & keyof Extract<T, number> : never)
+// | (T extends Dict ? string & keyof Extract<T, Dict> : never)
+
+// type TrajectoriesOf<T extends any[]|Dict> = {
+//   [
+//     k in OwnKeys<T>
+//   ]: `${
+//     k | (T extends any[] ? "$" : never)
+//   }${
+//     ""
+//     | (T[k] extends any[]|Dict ? `/${TrajectoriesOf<T[k]>}` : "")
+//   }`
+// }[OwnKeys<T>]
 
 function trajectorySetMany(
   source: Dict,
@@ -20,42 +37,91 @@ function trajectorySetMany(
 }
 
 /** Delimiter is `/` */
-function trajectorySet(
-  source: Dict,
+function trajectorySet<
+  S extends Dict,
+  // Tr extends TrajectoriesOf<S> = TrajectoriesOf<S>
+>(
+  source: S,
   traj: string,
   value: any
+) {
+  return trajectory(source, traj, value)
+}
+
+/** Delimiter is `/` */
+function trajectoryGet<
+  S extends Dict,
+  // Tr extends TrajectoriesOf<S> = TrajectoriesOf<S>
+>(
+  source: S,
+  traj: string,
+) {
+  return trajectory(source, traj)
+}
+
+function trajectory(
+  source: Dict,
+  traj: string,
+  value?: any
 ) {
   if (!traj)
     throw Error("Empty traj")
 
   const parser = /([^\/]+)(?:\/?)/y
+  , isGetMode = value === undefined
 
   let pointer: any = source
   , lastProp: undefined|string
   , step: ReturnType<typeof parser.exec>
 
-  if (traj[0] === "/")
-    parser.lastIndex = 1
+  // TODO Consider leading `/+`
+  // if (traj[0] === "/")
+  //   parser.lastIndex = 1
 
+  let lastIndex = -1
   try {
-    while (step = parser.exec(traj)) {
+    while (
+      lastIndex = parser.lastIndex,
+      step = parser.exec(traj)
+    ) {
       const prop = step[1]
       if (lastProp !== undefined) {
-        pointer = pointer[
-          lastProp === "$" ? pointer.length
-          : lastProp
-        ] ??= prop === "$" || numberRegex.test(prop) ? [] : {}
+        const key = lastProp === "$" && $isArray(pointer)
+        ? pointer.length - (isGetMode ? 1 : 0)
+        : lastProp
+        
+        let next = pointer[key]
+
+        if (isGetMode) {
+          if (next === undefined)
+            return
+          pointer = next
+        } else {
+          if (!next || typeof next !== "object")
+            next = pointer[key] = prop === "$" || numberRegex.test(prop) ? [] : {}
+        }
+
+        pointer = next
       }
 
       lastProp = prop
     }
   } catch (e) /* istanbul ignore next */ {
-    debugger
     throw e
   }
 
-  const prop = lastProp === "$" ? pointer.length
+  if (lastIndex !== traj.length)
+    throw Error(`Trajectory leftover: "${traj.slice(lastIndex)}"`)
+
+  const prop = lastProp === "$" && $isArray(pointer) ? pointer.length - (isGetMode ? 1 : 0)
   : lastProp
+
+  //istanbul ignore next: impossible
+  if (prop === undefined)
+    throw Error("Impossible achieved")
+
+  if (isGetMode)
+    return pointer[prop]
 
   if (value === null)
     delete pointer[prop]
@@ -63,25 +129,4 @@ function trajectorySet(
     pointer[prop] = value
 
   return source
-}
-
-function trajectoryGet(
-  source: Dict,
-  traj: string,
-) {
-  const parser = /([^\/]+)(?:\/?)/y
-
-  let pointer: any = source
-  , step: ReturnType<typeof parser.exec>
-
-  while (step = parser.exec(traj)) {
-    const prop = step[1]
-    pointer = prop === "$" ? pointer[pointer.length - 1]
-    : pointer[prop]
-
-    if (!pointer || typeof pointer !== "object")
-      return pointer
-  }
-
-  return pointer
 }

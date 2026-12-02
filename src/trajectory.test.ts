@@ -1,59 +1,74 @@
-import { trajectoryGet, trajectorySet, trajectorySetMany } from "./trajectory";
+import {
+  trajectoryGet,
+  trajectorySet,
+  trajectorySetMany
+} from "./trajectory";
 
 describe(trajectorySet.name, () => {
-  describe("exceptions", () => {
-    it("empty trajectory", () => expect(() => trajectorySet(
-      {},
-      "",
-      1
-    )).toThrow())
-  })
+  type Item = {
+    "o"?: {"n"?: {"l"?: number, "l2"?: number}, "$"?: number}
+    "a"?: Array<{"i"?: number}>
+  }
+
+  it("empty trajectory is error", () => expect(() => trajectorySet(
+    {} satisfies Item,
+    "",
+    1
+  )).toThrow())
 
   it("simple single", () => expect(trajectorySet(
-    {},
-    "a/b/c", 1
+    {} satisfies Item,
+    "o/n/l", 1
   )).toStrictEqual({
-    "a": {"b": {"c": 1}}
-  }))
+    "o": {"n": {"l": 1}}
+  } satisfies Item))
 
-  it("simple single - starts with /", () => expect(trajectorySet(
-    {},
-    "/a/b/c", 1
-  )).toStrictEqual({
-    "a": {"b": {"c": 1}}
-  }))
+  it("starts with / - error", () => expect(() => trajectorySet(
+    {} satisfies Item,
+    "/o/n/l", 1
+  )).toThrow())
 
   it("single with array", () => expect(trajectorySet(
-    {},
-    "a/0/c", 1
+    {} satisfies Item,
+    "a/0/i", 1
   )).toStrictEqual({
-    "a": [{"c": 1}]
-  }))
+    "a": [{"i": 1}]
+  } satisfies Item))
 
   it("array flex", () => expect(trajectorySet(
-    {},
-    "a/$", 1
+    {} satisfies Item,
+    "a/$", {"i": 1}
   )).toStrictEqual({
-    "a": [1]
-  }))
+    "a": [{"i": 1}]
+  } satisfies Item))
 
   it("array push", () => expect(trajectorySet(
     {
-      "a": [1]
-    },
-    "a/$", 2
+      "a": [{"i": 1}]
+    } satisfies Item,
+    "a/$", {"i": 2}
   )).toStrictEqual({
-    "a": [1, 2]
-  }))
+    "a": [{"i": 1}, {"i": 2}]
+  } satisfies Item))
 
   it("null is delete", () => expect(trajectorySet(
-    {
-      "a": {"b": 1}
-    },
-    "a/b", null
+    {"o": {"n": {"l": 1, "l2": 2}}} satisfies Item,
+    "o/n/l", null
   )).toStrictEqual({
-    "a": {}
-  }))
+    "o": {"n": {"l2": 2}}
+  } satisfies Item))
+
+  it("a//b - error", () => expect(() => trajectorySet(
+    {} satisfies Item,
+    "a//b", 1
+  )).toThrow())
+
+  it("Last ($) on object is literal", () => expect(trajectorySet(
+    {"o": {"n": {}}} satisfies Item,
+    "o/$", 2 
+  )).toStrictEqual({
+    "o": {"n": {}, "$": 2}
+  } satisfies Item))
 })
 
 describe(trajectorySetMany.name, () => {
@@ -83,23 +98,40 @@ describe(trajectorySetMany.name, () => {
 
 describe(trajectoryGet.name, () => {
   it("example first", () => expect(trajectoryGet(
-    {"a": [{"b": 1}, {"b": 2}]},
+    {"a": [{"b": 1}, {"c": 2}]},
     "a/0"
   )).toStrictEqual(
     {"b": 1}
   ))
 
   it("example with last ($)", () => expect(trajectoryGet(
-    {"a": [{"b": 1}, {"b": 2}]},
+    {"a": [{"b": 1}, {"c": 2}]},
     "a/$"
   )).toStrictEqual(
-    {"b": 2}
+    {"c": 2}
+  ))  
+
+  it("example with last ($) in the middle", () => expect(trajectoryGet(
+    {"a": [{"b": 1}, {"c": 2}]},
+    "a/$/c"
+  )).toBe(
+    2
   ))  
 
   it("absent", () => expect(trajectoryGet(
-    {"a": [{"b": 1}, {"b": 2}]},
+    {"a": [{"b": 1}, {"c": 2}]},
     "b/c"
   )).toStrictEqual(
     undefined
-  ))    
+  ))
+
+  it("leading '/' is error", () => expect(() => trajectoryGet(
+    {"a": {"b": 1}},
+    "/a/b"
+  )).toThrow())  
+
+  it("a//b", () => expect(() => trajectoryGet(
+    {"a": {"b": 1}},
+    "a//b"
+  )).toThrow())  
 })
