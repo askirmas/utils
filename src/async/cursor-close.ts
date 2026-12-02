@@ -3,20 +3,34 @@ export {
   closeCursor,
 }
 
-function closeCursor<Closable>(c: Closable)
-: Closable extends {close(): infer R} ? R
-: Closable extends {return(): infer R} ? R
+type Closable = Partial<{
+  close(): any
+  return(): any
+  throw(err?: any): any
+}>
+
+function closeCursor<C extends Closable>(c: C)
+: C extends {close(): infer R} ? R
+: C extends {return(): infer R} ? R
 : undefined 
-function closeCursor<Closable>(c: Closable, err: any)
-: Closable extends {throw(err?: any): infer R} ? R
-: Closable extends {close(): infer R} ? R
+function closeCursor<C extends Closable>(c: C, err: any)
+: C extends {throw(err?: any): infer R} ? R
+: C extends {close(): infer R} ? R
 : undefined 
-function closeCursor<Closable>(c: Closable, err?: any) {
+function closeCursor<C extends Closable>(c: C, err?: any) {
   if (err) {
-    //@ts-expect-error
-    return c.throw?.(err) ?? c.close?.()
+    if (typeof c.throw === "function")
+      return c.throw(err)  
+    else if (typeof c.close === "function")
+      return c.close()
+
+    return
   }
 
-  //@ts-expect-error
-  return c.close?.() ?? c.return?.()
+  if (typeof c.return === "function")
+    return c.return()  
+  else if (typeof c.close === "function")
+    return c.close()
+
+  return
 }

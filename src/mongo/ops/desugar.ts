@@ -5,9 +5,7 @@ import type {
   AnyObject,
   EmptyObject,
   Ever,
-  Query,
-  ReplaceNull,
-  SelectParams
+  Query, SelectParams
 } from "../../ts-utils.types"
 
 export {
@@ -87,7 +85,7 @@ function desugarCondition<T>(
       return first as Extract<T, any[]>[number]
     }
 
-    return {"$in": arr as ReplaceNull<Extract<T, any[]>[number], N>[]}
+    return {"$in": arr as Extract<T, any[]>}
   }
 
   if (
