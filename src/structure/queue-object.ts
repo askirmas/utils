@@ -83,6 +83,14 @@ function makeObjectQueue<T extends AnyObject, E = null>(
   }
 
   function clear() {
+    let pointer = head
+
+    while (pointer) {
+      const next = pointer[nextKey]
+      delete pointer[nextKey]
+      pointer = next
+    }
+
     head = undefined
     tail = undefined
     size = 0

@@ -5,7 +5,8 @@ import type {
   AnyObject,
   EmptyObject,
   Ever,
-  Query, SelectParams
+  Query,
+  SelectParams
 } from "../../ts-utils.types"
 
 export {
