@@ -53,5 +53,6 @@ function randomWeighted(
     } 
   }
 
-  return null
+  //istanbul ignore next: fallback
+  throw Error("Impossible")
 }
