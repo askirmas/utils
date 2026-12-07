@@ -6,10 +6,15 @@ export {
 }
 
 function toArray<T>(
-  iterator: Arg0<typeof reduce<T, any>>
+  iterator: Arg0<typeof reduce<T, any>>, 
+  target = [] as T[]
 ) {
-  return reduce(iterator, (arr, item) => {
-    arr.push(item)
-    return arr
-  }, [] as T[])
+  return reduce(
+    iterator,
+    (arr, item) => {
+      arr.push(item)
+      return arr
+    },
+    target
+  )
 }

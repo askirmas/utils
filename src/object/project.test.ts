@@ -37,7 +37,7 @@ describe(project.name, () => {
     expect(result).toStrictEqual(expectation)
   })
 
-  it("TDD swap", () => {
+  it("TDD swap values", () => {
     const result = project({
       "swap1": 1,
       "swap2": 2
