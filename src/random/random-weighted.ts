@@ -13,17 +13,20 @@ const {
 } = Math
 
 function randomWeighted(
-  weights: WeightedCountItem[]
+  weights: WeightedCountItem[],
+  /** Can be called multiple times */
+  weightMap?: (weight: WeightedCountItem["weight"]) => number,
 ) {
   const {length} = weights
   let sum = 0
   for (let w = length; w-->0;) {
     const {
-      weight,
+      "weight": weight_,
       count
     } = weights[w]
+    , weight = !weightMap ? weight_ : weightMap(weight_)
 
-    if (weight && count)
+    if (weight && weight > 0 && count && count > 0)
       sum += weight*count
   }
   
@@ -34,10 +37,15 @@ function randomWeighted(
   let agg = 0
   for (let wi = 0; wi < length; wi++) {
     const {
-      weight,
+      "weight": weight_,
       count
     } = weights[wi]
-    , batchWeight = weight * count
+    , weight = !weightMap ? weight_ : weightMap(weight_)
+
+    if (!(weight && weight > 0 && count && count > 0))
+      continue
+
+    const batchWeight = weight * count
 
     if (agg + batchWeight < grab) {
       agg += batchWeight

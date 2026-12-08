@@ -12,10 +12,9 @@ export type {
   ExpectShape
 }
 
-
-type ExpectShape<T extends Dict>
-= {[K in RequiredKeys<T>]: any}
-& {[K in OptionalKeys<T>]?: any}
+type ExpectShape<T extends undefined|null|Dict>
+= {[K in RequiredKeys<NonNullable<T>>]: any}
+& {[K in OptionalKeys<NonNullable<T>>]?: any}
 
 /* istanbul ignore next */
 function expectInRange(n: number, min: number, max: number) {

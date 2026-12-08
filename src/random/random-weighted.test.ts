@@ -1,4 +1,6 @@
+import { idfn } from "../fn"
 import { expectInRange, ExpectShape } from "../jest"
+import { forIn } from "../object/forIn"
 import type { Arg0 } from "../types/fn.types"
 import { randomWeighted } from "./random-weighted"
 
@@ -22,24 +24,54 @@ describe(randomWeighted.name, () => {
     } satisfies ExpectShape<NonNullable<typeof res>>)
   })
 
-  it("check of occurances", () => {
-    const groups = [
-      {"weight": 1, "count": 1},
-      {"weight": 2, "count": 1},
-    ] satisfies Arg0<typeof randomWeighted>
-    , counts: number[] = []
+  describe("exceptions", () => {
+    it("empty array", () => expect(randomWeighted(
+      []
+    )).toBe(
+      undefined
+    ))
 
-    for (let i = 0; i < 10_000; i++) {
-      const res = randomWeighted(groups)
-      if (!res)
-        throw Error("wtf")
+    it("with unprocessable values", () => expect(randomWeighted([
+      {"count": 0, "weight": 1},
+      {"count": -1, "weight": 1},
+      {"count": 1, "weight": 0},
+      {"count": 1, "weight": -1},
 
-      const {w} = res
-      counts[w] = (counts[w] || 0) + 1
-    }
+      {"count": 1, "weight": 0.1},
+    ])).toStrictEqual({
+      "weight": 0.1,
+      "index": 0,
+      "w": expect.any(Number)
+    } satisfies ExpectShape<ReturnType<typeof randomWeighted>>))
+  })
 
-    expect(counts.length).toBe(2)
-    expectInRange(counts[1] / counts[0], 1.9, 2.1)
+  describe("check of occurances", () => {
+    forIn({
+      undefined,
+      pow2,
+    }, (weightFn, name) => it(name, () => {
+      const groups = [
+        {"weight": 1, "count": 1},
+        {"weight": 2, "count": 1},
+      ] satisfies Arg0<typeof randomWeighted>
+      , counts: number[] = []
+
+      for (let i = 0; i < 10_000; i++) {
+        const res = randomWeighted(groups, weightFn)
+        if (!res)
+          throw Error("wtf")
+
+        const {w} = res
+        counts[w] = (counts[w] || 0) + 1
+      }
+
+      expect(counts.length).toBe(2)
+      const wfn = weightFn || idfn
+      , expectedRatio = wfn(groups[1].weight) / wfn(groups[0].weight)
+      expectInRange(counts[1] / counts[0], 0.9*expectedRatio, 1.1*expectedRatio)
+    }))
+
+    function pow2(x: number) {return 2 ** x}
   })
 })
 
