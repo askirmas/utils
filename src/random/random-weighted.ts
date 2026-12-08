@@ -47,6 +47,7 @@ function randomWeighted(
     const index = floor((grab - agg) / weight)
     return {
       weight,
+      /** index in the same weight group */
       index,
       /** index in original group */
       "w": wi,

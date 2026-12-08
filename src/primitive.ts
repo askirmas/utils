@@ -3,6 +3,7 @@ import type { falsy, jsonPrimitive } from "./types/primitive.types";
 export {
   isDefined,
   isNotNull,
+  isNonNullable,
   isNull,
   isTruthy,
   isJsonPrimitive
@@ -19,16 +20,20 @@ function isTruthy<T>(x: T): x is Exclude<T, falsy> {
   return !!x
 }
 
-function isDefined<T>(source: T): source is Exclude<T, undefined> {
-  return source !== undefined
+function isNonNullable<T>(x: T): x is Exclude<T, null|undefined> {
+  return x !== undefined && x !== null
 }
 
-function isNull(source: any): source is null {
-  return source === null
+function isDefined<T>(x: T): x is Exclude<T, undefined> {
+  return x !== undefined
 }
 
-function isNotNull<T>(source: T): source is Exclude<T, null> {
-  return source !== null
+function isNull(x: any): x is null {
+  return x === null
+}
+
+function isNotNull<T>(x: T): x is Exclude<T, null> {
+  return x !== null
 }
 
 function isJsonPrimitive<T>(x: T): x is Extract<T, jsonPrimitive> {
