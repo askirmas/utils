@@ -24,7 +24,7 @@ describe(seekOneRandom.name, () => {
     {"i": 3, "w": 2, "user": 1},
 
     {"i": 10, "w": 10, "user": 0},
-  ]
+  ] satisfies Item[]
 
   beforeAll(async () => {
     await coll.insertMany(items)
@@ -63,5 +63,4 @@ describe(seekOneRandom.name, () => {
 
     expect(occurances).toStrictEqual(weights)
   })
-
 })
