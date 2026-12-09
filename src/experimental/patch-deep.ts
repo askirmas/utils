@@ -2,12 +2,12 @@ const {isArray: $isArray} = Array
 , unknownMark: unique symbol = Symbol()
 
 export {
-  deepMerge
+  patchDeep
 }
 
 // TODO `target` 3rd arg
-function deepMerge<Source>(source: Source, patch: Shredded<Source>): Source {
-  const simpleAssign = deepMergeHelper(source, patch, unknownMark)
+function patchDeep<Source>(source: Source, patch: Shredded<Source>): Source {
+  const simpleAssign = patchDeepHelper(source, patch, unknownMark)
 
   if (simpleAssign !== unknownMark)
     return simpleAssign as Source
@@ -27,9 +27,9 @@ function deepMerge<Source>(source: Source, patch: Shredded<Source>): Source {
     
     const sourceValue = source[key]
     , patchValue = patch[key]
-    , simpleAssign = deepMergeHelper(sourceValue, patchValue, unknownMark)
+    , simpleAssign = patchDeepHelper(sourceValue, patchValue, unknownMark)
     , resultValue = simpleAssign !== unknownMark ? simpleAssign
-    : deepMerge(sourceValue,
+    : patchDeep(sourceValue,
       //@ts-expect-error
       patchValue
     )
@@ -62,7 +62,7 @@ function deepMerge<Source>(source: Source, patch: Shredded<Source>): Source {
   : merged
 }
 
-function deepMergeHelper<S, P, U>(source: S, patch: P, unknown: U) {
+function patchDeepHelper<S, P, U>(source: S, patch: P, unknown: U) {
   switch (patch) {
     case undefined:
     //@ts-expect-error
