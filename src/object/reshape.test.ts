@@ -1,4 +1,4 @@
-import { project } from "./project";
+import { project } from "./reshape";
 
 describe(project.name, () => {
   it("demo", () => {
