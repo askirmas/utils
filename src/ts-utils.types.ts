@@ -1,6 +1,6 @@
 import type { Fn } from "./types/fn.types"
 import type { Ever, IfNever } from "./types/never.types"
-import type { jsonPrimitive } from "./types/primitive.types"
+import type { jsonPrimitive, primitive } from "./types/primitive.types"
 
 export type SubKeys<T1, T2> = {
   [K in Extract<keyof T1, keyof T2>]: T1[K] extends T2[K] ? K : never
@@ -49,7 +49,6 @@ export type AnyIterable<T> = AnyOf2<Iterable<T>, AsyncIterable<T>>
 
 export type Dict<V = unknown, K extends string = string> = {[k in K]: V}
 export type DictRO<V = unknown, K extends string = string> = {readonly [k in K]: V}
-export type ReadonlyDict<V = unknown, K extends string = string> = {readonly [k in K]: V}
 
 export type Part<T> = {[K in keyof T]: undefined | T[K]}
 export type PartSub<T> = {[K in keyof T]?: T[K]}
@@ -63,8 +62,8 @@ export type Mutate<Source, Target> = Target & {
   [k in Exclude<keyof Source, keyof Target>]?: never|Source[k]
 }
 
-export type ExtractObject<T> = Exclude<T, jsonPrimitive|Fn|readonly any[]>
-export type ExtractNonObject<T> = Extract<T, jsonPrimitive|Fn|readonly any[]>
+export type ExtractObject<T> = Exclude<T, primitive|Fn|readonly any[]>
+export type ExtractNonObject<T> = Extract<T, primitive|Fn|readonly any[]>
 
 export type OneOf2<T1, T2> = ExtractNonObject<T1>
 | ExtractNonObject<T2>

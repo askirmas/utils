@@ -1,8 +1,10 @@
+import { Dict } from "../ts-utils.types"
+
 export {
-  deleteUndefined,
+  deleteUndefined
 }
 
-function deleteUndefined<T>(assoc: T) {
+function deleteUndefined<T extends Dict>(assoc: T) {
   for (const key in assoc)
     if (assoc[key] === undefined)
       delete assoc[key]
