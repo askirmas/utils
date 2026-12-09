@@ -39,18 +39,16 @@ function signalize(signal: AbortSignal) {
     return abortize(signal, cursor)
   }
 
-  // /* istanbul ignore next */
+  // Already Covered with proxy
   // signalize.throwIfAborted =
-  //@ts-ignore no declaration in @types/node 
-  signal.throwIfAborted
-  //@ts-ignore Branch for Node v18
-  ? () => signal.throwIfAborted()
-  // Branch for Node v16
-  : () => {
-    if (signal.aborted)
-      //@ts-ignore in Node v18
-      throw signal.reason ?? abortError
-  }
+  // signal.throwIfAborted
+  // // Branch for Node v18
+  // ? () => signal.throwIfAborted()
+  // // Branch for Node v16
+  // : () => {
+  //   if (signal.aborted)
+  //     throw signal.reason ?? abortError
+  // }
 
   signalize.signal = signal
 
@@ -76,13 +74,11 @@ function abortize<C extends Cursor<any>>(signal: AbortSignal, cursor: C) {
     //@ts-ignore in Node v16
     signal.removeEventListener("abort", aborting)
     return closeCursor(
-      //@ts-expect-error //TODO Types of property 'close' are incompatible. Type 'undefined' is not assignable to type '() => any'
       cursor,
       // TODO Consider arg0 here
     )
   }
 
-  //@ts-ignore in Node v16
   signal.addEventListener("abort", aborting)
 
   cursor.once?.("close", aborting)

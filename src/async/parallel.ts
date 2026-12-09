@@ -49,10 +49,13 @@ function parallel<T>(
   function close(err?: Arg0<typeof stop>) {
     if (!closing) {
       closing = true
-      Promise.allSettled(cursors.map(c => closeCursor(
-        //@ts-expect-error //TODO how?!  Types of property 'close' are incompatible. Type 'undefined' is not assignable to type '() => any' 
-        c
-      )))
+      Promise.allSettled(
+        cursors.map(c =>
+          closeCursor(
+            c
+          )
+        )
+      )
       stop(err)
     }
 
@@ -96,10 +99,7 @@ function parallel<T>(
       err ||= e
       await close(err)
     } finally {
-      await closeCursor(
-        //@ts-expect-error //TODO huh...
-        cursor
-      )
+      await closeCursor(cursor)
     }
 
     count--

@@ -4,12 +4,16 @@ export {
 }
 
 type Closable = Partial<{
-  close(): any
-  return(): any
-  throw(err?: any): any
+  close: undefined|(() => any)
+  return: undefined|(() => any)
+  throw: undefined|((err?: any) => any)
 }>
 
 function closeCursor<C extends Closable>(c: C)
+: C extends {close(): infer R} ? R
+: C extends {return(): infer R} ? R
+: undefined 
+function closeCursor<C extends Closable>(c: C, _: undefined)
 : C extends {close(): infer R} ? R
 : C extends {return(): infer R} ? R
 : undefined 
