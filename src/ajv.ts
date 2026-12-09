@@ -24,7 +24,7 @@ export {
   validate,
   validateWithCoerce,
   validator,
-  validatorWithCoerceTypes,
+  validatorWithCoerceTypes
 };
 
 const {assign: $assign} = Object
@@ -117,7 +117,6 @@ const ajvOpts: Options = {
     "$sort",
     "$project",
     ajvInstanceOf(),
-    //@ts-ignore
     ajvTransform(),
     {
       "keyword": "$ts",

@@ -2,7 +2,7 @@ import { BulkWriteOperationError, MongoBulkWriteError, WriteError } from "mongod
 import { forIn } from "../../object/forIn"
 
 export {
-  prettifyMongoError
+    prettifyMongoError
 }
 
 const {
@@ -81,7 +81,7 @@ function prettifyBulkError(err: BulkWriteOperationError) {
   } = err || EMPTY_OBJECT as Partial<typeof err>
 
   if (err)
-    //@ts-ignore
+    //@ts-expect-error
     delete err.errInfo
 
   return {

@@ -57,7 +57,7 @@ function signalize(signal: AbortSignal) {
       const v = Reflect.get(signal, m)
 
       return v === undefined
-      //@ts-ignore
+      //@ts-expect-error
       ? signalized[m]
       : v
     },
@@ -71,7 +71,7 @@ function signalize(signal: AbortSignal) {
 
 function abortize<C extends Cursor<any>>(signal: AbortSignal, cursor: C) {
   function aborting() {
-    //@ts-ignore in Node v16
+    // ts-expect-error in Node v16
     signal.removeEventListener("abort", aborting)
     return closeCursor(
       cursor,

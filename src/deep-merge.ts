@@ -65,7 +65,7 @@ function deepMerge<Source>(source: Source, patch: Shredded<Source>): Source {
 function deepMergeHelper<S, P, U>(source: S, patch: P, unknown: U) {
   switch (patch) {
     case undefined:
-    //@ts-ignore
+    //@ts-expect-error
     case source:
       return source
     case null:

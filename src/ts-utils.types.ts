@@ -335,18 +335,17 @@ export type Schema2Ts<S extends JsonSchema, Voc extends Record<string, any> = {}
           ? (
             {
               [k in keyof P]?
-              //@ts-ignore :(
+              //@ts-expect-error :(
               : Schema2Ts<P[k], Voc, Root>
             }
           )
           : S extends {"additionalProperties": infer A}
-          //@ts-ignore
           ? {[p in
             S extends {"propertyNames": infer N}
-            //@ts-ignore
+            //@ts-expect-error
             ? Extract<Schema2Ts<N, Voc, Root>, string>
             : string
-            //@ts-ignore
+            //@ts-expect-error
           ]?: Schema2Ts<A, Voc, Root>}
           : Dict
         , 
@@ -358,7 +357,7 @@ export type Schema2Ts<S extends JsonSchema, Voc extends Record<string, any> = {}
       ) 
       | (
         "array" extends Type
-        //@ts-ignore :(
+        //@ts-expect-error :(
         ? (S extends {"items": infer I} ? Schema2Ts<I, Voc, Root>: unknown)[]
         : never
       )
@@ -367,13 +366,13 @@ export type Schema2Ts<S extends JsonSchema, Voc extends Record<string, any> = {}
   & (
     // Actually it is wrong expression
     S extends {"anyOf": readonly unknown[]}
-    //@ts-ignore :(
+    //@ts-expect-error :(
     ? AnyOf<SchemaTuple2TsTuple<S["anyOf"], Voc, Root>>
     : unknown
   )
   & (
     S extends {"oneOf": readonly unknown[]}
-    ? //@ts-ignore :(
+    ? //@ts-expect-error :(
       OneOf<SchemaTuple2TsTuple<S["oneOf"], Voc, Root>>
       // Schema2Ts<S["oneOf"], Voc, Root>
     : unknown
@@ -381,7 +380,7 @@ export type Schema2Ts<S extends JsonSchema, Voc extends Record<string, any> = {}
   & (
     S extends {readonly "$ref": `#/${infer defPath}`}
     ? Schema2Ts<
-      //@ts-ignore
+      //@ts-expect-error
       JsonPoint<Root, defPath>,
       Voc,
       Root
@@ -402,7 +401,7 @@ type JsonPoint<
 : S[Path]
 
 export type SchemaTuple2TsTuple<X extends JsonSchema[], Voc extends Dict, Root extends JsonSchema> = X extends [infer First, ...infer Tail] 
-//@ts-ignore
+//@ts-expect-error
 ? [Schema2Ts<First, Voc, Root>, ...SchemaTuple2TsTuple<Tail, Voc, Root>]
 : []
 
@@ -485,7 +484,6 @@ export type Leaves<T, Delimiter extends string = ".">
   | `${
     Extract<K, string>}${Leaves<T[K]> extends never ? ""
     : T[K] extends string ? ""
-    //@ts-ignore
     : `${Delimiter}${Leaves<T[K]>}`
   }`
 }[keyof T] : never

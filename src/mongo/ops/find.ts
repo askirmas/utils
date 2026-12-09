@@ -4,7 +4,7 @@ import type { CollectionReadOnly } from "../types"
 import { desugarForFind } from "./desugar"
 
 export {
-  find
+    find
 }
 
 const {
@@ -19,7 +19,7 @@ function find<Entity extends AnyObject, Resp = Entity>(
   const {$match, params} = desugarForFind<Entity>(payload)
 
   return collection.find<
-    //@ts-ignore
+    //@ts-expect-error
     Resp
   >(
     $match,
