@@ -5,8 +5,11 @@ export {
   patchDeep
 }
 
-// TODO `target` 3rd arg
-function patchDeep<Source>(source: Source, patch: Shredded<Source>): Source {
+// TODO Consider `target` 3rd arg
+function patchDeep<Source>(
+  source: Source,
+  patch: Shredded<Source>
+): Source {
   const simpleAssign = patchDeepHelper(source, patch, unknownMark)
 
   if (simpleAssign !== unknownMark)
