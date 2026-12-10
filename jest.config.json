@@ -16,6 +16,8 @@
   "coveragePathIgnorePatterns": [
     "/node_modules/",
     "/coverage/",
+    "/dist",
+    "/build",
     "/.*\\.d\\.ts",
     "/.*\\.d\\..*\\.ts"
   ],
