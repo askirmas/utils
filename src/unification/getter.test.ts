@@ -2,7 +2,7 @@ import { forIn } from "../object/forIn";
 import {
   getDef,
   getSet
-} from "./getSet";
+} from "./getter";
 
 describe("getters", () => {
   describe("primivites => undefined", () => {
