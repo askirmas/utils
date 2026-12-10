@@ -19,11 +19,10 @@ function get<T, K extends Keys<T> = Keys<T>>(source: T, key: K) {
   if (!source)
     return
 
-  if (typeof source === "function") {
-    return source(key)
-  }
-
-  if (typeof source !== "object")
+  if (
+    typeof source !== "object"
+    && typeof source !== "function"
+  )
     return
 
   for (const method in aliases) {
@@ -36,6 +35,11 @@ function get<T, K extends Keys<T> = Keys<T>>(source: T, key: K) {
       return typeof mapping === "function" ? mapping(res)
       : res
     }
+  }
+
+  if (typeof source === "function") {
+    //@ts-expect-error
+    return source(key)
   }
 
   //@ts-expect-error

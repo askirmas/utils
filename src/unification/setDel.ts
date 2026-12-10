@@ -8,6 +8,9 @@ export {
   setDel
 };
 
+function setDel<T, K extends Keys<T> = Keys<T>>(source: T, key: K, val: null): undefined
+function setDel<T, K extends Keys<T> = Keys<T>>(source: T, key: K, val?: undefined): Values<T, K>
+function setDel<T, K extends Keys<T> = Keys<T>>(source: T, key: K, val: Values<T, K>): Values<T, K>
 function setDel<
   T,
   K extends Keys<T> = Keys<T>,

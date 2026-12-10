@@ -14,7 +14,7 @@ describe("getters", () => {
 
   describe("function - call", () => {
     it(setDel.name, () => expect({
-      "1": setDel(sum, 1, undefined!),
+      "1": setDel(sum, 1, undefined),
       "1,2": setDel(sum, 1, 2),
     }).toStrictEqual({
       "1": 1,

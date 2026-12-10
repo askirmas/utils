@@ -24,11 +24,10 @@ function set<
     //@ts-expect-error
     return
 
-  if (typeof source === "function") {
-    return source(key, val)
-  }
-
-  if (typeof source !== "object")
+  if (
+    typeof source !== "object"
+    && typeof source !== "function"
+  )
     //@ts-expect-error
     return
 
@@ -66,6 +65,11 @@ function set<
     source.delete(key)
     //@ts-expect-error
     return undefined
+  }
+
+  if (typeof source === "function") {
+    //@ts-expect-error
+    return source(key, val)
   }
 
   //@ts-expect-error
