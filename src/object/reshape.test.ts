@@ -1,6 +1,6 @@
-import { project } from "./reshape";
+import { reshape } from "./reshape";
 
-describe(project.name, () => {
+describe(reshape.name, () => {
   it("demo", () => {
     const obj = {
       "keep": "Keep",
@@ -20,7 +20,7 @@ describe(project.name, () => {
       "copy2": "Copy",
       "copy3": "Copy",
     } as const
-    , result: typeof expectation = project(obj, {
+    , result: typeof expectation = reshape(obj, {
       "keep": 1,
       "remove": 0,
       "renamed": "rename",
@@ -38,7 +38,7 @@ describe(project.name, () => {
   })
 
   it("TDD swap values", () => {
-    const result = project({
+    const result = reshape({
       "swap1": 1,
       "swap2": 2
     }, {

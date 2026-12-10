@@ -3,10 +3,10 @@ import type { Dict } from "../ts-utils.types"
 const {isArray} = Array
 
 export {
-  project
+  reshape
 }
 
-function project<S, M extends Dict<keyof S|0|1|false|true|null|undefined>
+function reshape<S, M extends Dict<keyof S|0|1|false|true|null|undefined>
 >(base: S, map: M) {
   const target = base as unknown as {
     [k in Exclude<keyof M, {[m in keyof M]:

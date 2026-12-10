@@ -2,11 +2,11 @@ import type { falsy, jsonPrimitive } from "./types/primitive.types";
 
 export {
   isDefined,
-  isNotNull,
+  isJsonPrimitive,
   isNonNullable,
+  isNotNull,
   isNull,
-  isTruthy,
-  isJsonPrimitive
+  isTruthy
 };
 
 /**
