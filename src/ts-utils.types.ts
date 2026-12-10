@@ -11,10 +11,10 @@ export type IfSame<T1, T2, Then = T1, Else = never>
 = () => T1 extends () => T2 ? () => T2 extends () => T1 ? Then
 : Else : Else
 
-export type KeysOf<T, V> = {[K in keyof T]: T[K] extends V ? K : never}[keyof T]  
+export type KeysThat<T, V> = {[K in keyof T]: T[K] extends V ? K : never}[keyof T]  
 
 export type ReKey<S, M extends {[s in keyof S]?: string}> = {
-  [n in Exclude<M[keyof M], undefined>]: S[Extract<KeysOf<M, n>, keyof S>]
+  [n in Exclude<M[keyof M], undefined>]: S[Extract<KeysThat<M, n>, keyof S>]
 }
 
 export type Entry<S extends Dict> = {[k in keyof S]: [k, S[k]]}[keyof S]
@@ -509,8 +509,6 @@ export type Paths<T, Delimiter extends string = ".">
 export type Trajectories<T> = ReadonlyArray<keyof T | readonly [keyof T, ...string[]]>
 //TODO Works not bad but not good 
 // type TrajectoriesDeep<T> = Array<{[k in keyof T]: [k?, ...(T[k] extends Dict ? TrajectoriesDeep<T[k]>[number] : [])]}[keyof T]>
-
-export type Values<T> = Extract<T, AnyObject>[keyof Extract<T, AnyObject>]
 
 export type DeepValues<S, D extends number> = 0 extends D ? S
 : 1 extends D ? S[keyof S]

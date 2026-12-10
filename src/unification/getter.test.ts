@@ -1,23 +1,21 @@
 import { forIn } from "../object/forIn";
-import {
-  getDef,
-  getSet
-} from "./getter";
+import { getDef } from "./getDef";
+import { setDel } from "./setDel";
 
 describe("getters", () => {
   describe("primivites => undefined", () => {
     for (const primitive of [null, "string"]) describe(`${primitive}`, () => {
       //@ts-expect-error
-      it(getSet.name, () => expect(getSet(primitive, 1)).toBe(undefined))
+      it(setDel.name, () => expect(setDel(primitive, 1)).toBe(undefined))
       //@ts-expect-error
       it(getDef.name, () => expect(getDef(primitive, 1)).toBe(undefined))
     })
   })
 
   describe("function - call", () => {
-    it(getSet.name, () => expect({
-      "1": getSet(sum, 1),
-      "1,2": getSet(sum, 1, 2),
+    it(setDel.name, () => expect({
+      "1": setDel(sum, 1, undefined!),
+      "1,2": setDel(sum, 1, 2),
     }).toStrictEqual({
       "1": 1,
       "1,2": 3,
@@ -38,16 +36,16 @@ describe("getters", () => {
     "map": [() => new Map(), "a", 1, 2],
     "set": [() => new Set(), "a", 1, ""],
   } as const, ([sourcing, key, val1, val2], title) => describe(title, () => {
-    it(getSet.name, () => {
+    it(setDel.name, () => {
       const source: any = sourcing()
       expect([
-        {"start": getSet(source, key)},
-        {"set1": getSet(source, key, val1)},
-        {"got1": getSet(source, key)},
-        {"set2": getSet(source, key, val2)},
-        {"got2": getSet(source, key)},
-        {"del": getSet(source, key, null)},
-        {"gotDel": getSet(source, key)},
+        {"start": setDel(source, key, undefined)},
+        {"set1": setDel(source, key, val1)},
+        {"got1": setDel(source, key, undefined)},
+        {"set2": setDel(source, key, val2)},
+        {"got2": setDel(source, key, undefined)},
+        {"del": setDel(source, key, null)},
+        {"gotDel": setDel(source, key, undefined)},
       //@ts-expect-error
       ]).toStrictEqual((source instanceof Set && (val1 = !!val1, val2 = val2 ? true : undefined), [
         {"start": undefined},
