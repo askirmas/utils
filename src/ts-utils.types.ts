@@ -43,7 +43,7 @@ export type Merge<Source, Extension extends {[S in keyof Source]?: unknown}>
 export type ItemOf<A> = Exclude<A, any[]>
 | (Extract<A, any[]> extends Array<infer T> ? T : never)
 
-export type Itered<I extends AsyncIterable<any>> = I extends AsyncIterable<infer T> ? T : I extends Iterable<infer T> ? T : never
+export type Itered<I extends AsyncIterable<any>|Iterable<any>> = I extends AsyncIterable<infer T> ? T : I extends Iterable<infer T> ? T : never
 export type MaybeIterable<I extends AsyncIterable<any>> = I extends AsyncIterable<infer T> ? T[] : I extends Iterable<infer T> ? T[] : I
 export type AnyIterable<T> = AnyOf2<Iterable<T>, AsyncIterable<T>>
 

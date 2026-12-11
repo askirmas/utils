@@ -3,7 +3,8 @@ import type { Fn } from "./types/fn.types";
 const {defineProperty: $defineProperty} = Object
 
 export {
-  arg2,
+  arg1st,
+  arg2nd,
   deanon,
   idfn,
   invoke,
@@ -31,7 +32,8 @@ function nop() {}
 /** Identical function */
 function idfn<T>(source: T) {return source}
 
-function arg2<T>(_: any, arg2: T) {return arg2}
+function arg1st<T>(arg1: T) {return arg1}
+function arg2nd<T>(_: any, arg2: T) {return arg2}
 
 function trueFn() {
   return true

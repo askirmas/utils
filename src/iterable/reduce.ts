@@ -10,6 +10,9 @@ function reduce<T, R>(
   fn: (acc: R, item: T, i: number) => R,
   acc: R
 ) {
+  if (!source || typeof source !== "object") 
+    return fn(acc, source, 0)
+
   if (Symbol.asyncIterator in source)
     return reduceAsync(source, fn, acc)
 

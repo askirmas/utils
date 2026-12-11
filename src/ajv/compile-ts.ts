@@ -11,6 +11,7 @@ export {
 
 const tsCmd = "$ts" as const
 
+// TODO Make externally configurable
 function getConstructor(
   name: string
 ) {
