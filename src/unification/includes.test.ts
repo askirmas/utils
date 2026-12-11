@@ -4,7 +4,6 @@ import { includes } from "./includes";
 describe(includes.name, () => {
   describe("exceptions => undefined", () => void forIn({
     "null": null,
-    "primitive": "primitive",
     "fn": () => {},
   }, (val, title) => it(title, () => expect(includes(
     val, 1
@@ -31,6 +30,10 @@ describe(includes.name, () => {
       new Map([["a", "1"]]),
       {"1": true, "2": false, "size": false}
     ],
+    "primitive": [
+      "primitive",
+      {"primitive": true, "p": false, "length": false}
+    ]
   }, ([source, asserts], title) => it(title, () => expect(
     //@ts-expect-error
     forIn(asserts, (_, k) => includes(source, k))

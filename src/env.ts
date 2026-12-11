@@ -2,7 +2,7 @@ import type { Schema } from "ajv";
 import { config } from "dotenv";
 import { existsSync } from "fs";
 import { types } from "util";
-import { validate, validatorWithCoerceTypes } from "./ajv";
+import { validate, validatorWithCoerceTypes } from "./ajv/ajv";
 import type { AnyObject, DeepReadonly, EmptyObject, JsonSchema, Schema2Ts } from "./ts-utils.types";
 
 // Jest change `process.env` to be `Proxy`
@@ -20,8 +20,8 @@ declare global {
 }
 
 export {
-  doEnv,
   assignEnv,
+  doEnv,
   validateEnv
 };
 

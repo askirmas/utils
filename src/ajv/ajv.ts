@@ -7,16 +7,17 @@ import type {
   DataValidateFunction
 } from "ajv/dist/types";
 import traverse from "json-schema-traverse";
-import { trueFn } from "./fn";
-import { trajectorySet } from "./trajectory";
+import { trueFn } from "../fn";
+import { trajectorySet } from "../trajectory";
 import type {
   DeepReadonly,
   Dict,
   JsonSchema,
   Schema2Ts
-} from "./ts-utils.types";
-import type { Arg0, Arg1 } from "./types/fn.types";
-import type { jsonPrimitive } from "./types/primitive.types";
+} from "../ts-utils.types";
+import type { Arg0, Arg1 } from "../types/fn.types";
+import type { jsonPrimitive } from "../types/primitive.types";
+import { includes } from "../unification/includes";
 
 export {
   ajvOpts,
@@ -30,24 +31,28 @@ export {
 const {assign: $assign} = Object
 , {isArray: $isArray} = Array
 
-const compile$ts: CompileKeywordFunc = (
+function getConstructor(
+  name: string
+) {
+  return name === "Date" ? Date
+  : name === "ObjectId" ? require("mongodb").ObjectId
+  : undefined
+}
+
+const compile$ts: CompileKeywordFunc = function compile$ts(
   schema,
   {"type": parentType},
   schemaIt
-) => {  
+) {  
   // TODO consider Array for Set
   /* istanbul ignore next: Fallback */
-  if (parentType && !(
-    $isArray(parentType)
-    ? parentType.includes("object")
-    : parentType === "object"
-  ))
+  if (
+    parentType
+    && !includes(parentType, "object")
+  )
     return trueFn
 
-  const constructor =
-  schema === "Date" ? Date
-  : schema === "ObjectId" ? require("mongodb").ObjectId
-  : undefined
+  const constructor = getConstructor(schema)
 
   if (!constructor)
     throw new Error(`$ts: unknown "${schema}"`)
@@ -276,7 +281,11 @@ function isCleanupAppliable(schema: JsonSchema) {
   return false
 }
 
-function typeIs<S extends string>(type: undefined|S|readonly S[], probe: S|readonly S[]) {
+/** has intersection */
+function typeIs<S extends string>(
+  type: undefined|S|readonly S[],
+  probe: S|readonly S[]
+) {
   if (!type)
     return false
 

@@ -11,8 +11,11 @@ function includes<T>(
   if (!source)
     return
 
-  if (typeof source !== "object")
-    return
+  if (typeof source !== "object") {
+    if (typeof source === "function")
+      return
+    return source === val
+  }
 
   //@ts-expect-error
   if (typeof source.includes === "function")

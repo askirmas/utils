@@ -1,8 +1,8 @@
 import { ObjectId } from "mongodb";
+import { reparse } from "../json";
+import type { Schema2Ts } from "../ts-utils.types";
+import type { Arg0 } from "../types/fn.types";
 import { pushErrors, validate, validateWithCoerce, validatorWithCoerceTypes } from "./ajv";
-import { reparse } from "./json";
-import type { Schema2Ts } from "./ts-utils.types";
-import type { Arg0 } from "./types/fn.types";
 
 describe(validate.name, () => {
   describe("required and default", () => {
@@ -195,9 +195,9 @@ describe("$ts", () => {
         "type": ObjectId.createFromHexString("61dea4b08180f631f264e443")
       }
       , payload = reparse(data)
-    
+
       validate(schema, payload, undefined, validatorWithCoerceTypes)
-  
+
       expect(payload).toStrictEqual(data)
     })
 
@@ -231,9 +231,9 @@ describe("$ts", () => {
         "boolish": ["", "false"],
         "oid": [oid, "false"]
       })
-    
+
       validate(schema, payload, undefined, validatorWithCoerceTypes)
-  
+
       expect(payload).toStrictEqual({
         "boolish": [null, false],
         "oid": [oid, false],
@@ -285,6 +285,34 @@ describe("cleanup empty", () => {
     validateWithCoerce(schema, payload)
     expect(payload).toStrictEqual({
       "b": 1,
+    })
+  })
+
+  it("reapplication", () => {
+    const schema = {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "cleanupEmpty": true,
+      }
+    }
+    , payload = {
+      "a": "",
+      "b": "1",
+    }
+
+    const schemaStr0 = JSON.stringify(schema)
+    validateWithCoerce(schema, payload)
+    const schemaStr1 = JSON.stringify(schema)
+    validateWithCoerce(schema, payload)
+    const schemaStr2 = JSON.stringify(schema)
+
+    expect({
+      "mutatesFirst": schemaStr0 !== schemaStr1,
+      "immutatesSecond": schemaStr1 === schemaStr2,
+    }).toStrictEqual({
+      "mutatesFirst": true,
+      "immutatesSecond": true,
     })
   })
 
