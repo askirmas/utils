@@ -1,6 +1,6 @@
 import { fill } from "../array/fill";
-import { toArray } from "../async/toArray";
 import { idfn, invoke } from "../fn";
+import { toArray } from "../iterable/toArray";
 import { iterToNop } from "./asyncToNop";
 import { Channel, makeChannel } from "./channel";
 import { sleep } from "./sleep";

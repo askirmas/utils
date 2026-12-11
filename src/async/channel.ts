@@ -1,11 +1,11 @@
-import { Done } from "../iter/const";
+import { Done } from "../iterable/const";
 import { makeObjectQueue } from "../structure/queue-object";
 import type { AnyObject } from "../ts-utils.types";
 import type { Fn } from "../types/fn.types";
 import { assignAsyncSymbol } from "./async-symbol";
 
 export {
-  makeChannel,
+  makeChannel
 };
 export type {
   Channel

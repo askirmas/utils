@@ -1,4 +1,4 @@
-import type { Arg1 } from "./types/fn.types";
+import type { Arg1 } from "../types/fn.types";
 import { appendVirtuals } from "./virtuals-append";
 
 describe(appendVirtuals.name, () => {

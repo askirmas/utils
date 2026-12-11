@@ -1,5 +1,5 @@
-import { reduce } from "../array/reduce"
 import type { Arg0 } from "../types/fn.types"
+import { reduce } from "./reduce"
 
 export {
   toArray

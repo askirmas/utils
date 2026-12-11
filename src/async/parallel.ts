@@ -1,5 +1,5 @@
 import type { StreamOptions } from "stream"
-import { Done, DoneIterable } from "../iter/const"
+import { Done, DoneIterable } from "../iterable/const"
 import type { Arg0, Return } from "../types/fn.types"
 import { assignAsyncSymbol } from "./async-symbol"
 import { makeChannel } from "./channel"

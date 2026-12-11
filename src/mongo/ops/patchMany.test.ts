@@ -1,5 +1,5 @@
-import { toArray } from "../../async/toArray";
 import { recreateTestCollection, testDependencies } from "../../dependency.testing";
+import { toArray } from "../../iterable/toArray";
 import { patchMany } from "./patchMany";
 
 const {

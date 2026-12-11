@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { appendVirtuals } from "../../virtuals-append";
+import { appendVirtuals } from "../../object/virtuals-append";
 import { desugarForFind } from "./desugar";
 
 describe(desugarForFind.name, () => {

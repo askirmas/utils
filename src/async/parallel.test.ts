@@ -1,8 +1,8 @@
+import { toArray } from "../iterable/toArray"
 import { makeAbort } from "./abort"
 import { iterToNop } from "./asyncToNop"
 import { parallel } from "./parallel"
 import { sleep } from "./sleep"
-import { toArray } from "./toArray"
 
 describe(parallel.name, () => {
   async function* gen0() {
