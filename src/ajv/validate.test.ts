@@ -2,7 +2,12 @@ import { ObjectId } from "mongodb";
 import { reparse } from "../json";
 import type { Schema2Ts } from "../ts-utils.types";
 import type { Arg0 } from "../types/fn.types";
-import { pushErrors, validate, validateWithCoerce, validatorWithCoerceTypes } from "./ajv";
+import {
+  pushErrors,
+  validate,
+  validateWithCoerce,
+  validatorWithCoerceTypes
+} from "./validate";
 
 describe(validate.name, () => {
   describe("required and default", () => {
