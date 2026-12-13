@@ -28,14 +28,14 @@ describe(forEach.name, () => {
   describe("exceptions", () => {
     it("falsy", () => {
       let called = false
-      //@ts-expect-error
+      // ts-expect-error if exceptions not in notation
       forEach(undefined, () => called = true)
       expect(called).toBe(false)
     })
 
     it("some class", () => {
       let called = false
-      //@ts-expect-error
+      // ts-expect-error if exceptions not in notation
       forEach(new Date(), () => called = true)
       expect(called).toBe(false)
     })

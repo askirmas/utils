@@ -2,24 +2,33 @@ export {
   reduce
 }
 
+const unknown: unique symbol = Symbol("unknown")
+
 function reduce<T, R>(source: ArrayLike<T>, fn: (acc: R, item: T, i: number) => R, acc: R): R
 function reduce<T, R>(source: Iterable<T>, fn: (acc: R, item: T, i: number) => R, acc: R): R
 function reduce<T, R>(source: AsyncIterable<T>, fn: (acc: R, item: T, i: number) => R, acc: R): Promise<R>
+/** @deprecated Fallback */
+function reduce<T, R>(source: T, fn: (acc: R, item: T, i: number) => R, acc: R): R 
 function reduce<T, R>(
   source: Iterable<T>|AsyncIterable<T>|ArrayLike<T>,
   fn: (acc: R, item: T, i: number) => R,
   acc: R
-) {
-  if (!source || typeof source !== "object") 
-    return fn(acc, source, 0)
+): R {
+  let r: any = unknown
+  if (source && typeof source === "object") {
+    if (Symbol.asyncIterator in source)
+      r = reduceAsync(source, fn, acc)
 
-  if (Symbol.asyncIterator in source)
-    return reduceAsync(source, fn, acc)
+    else if (Symbol.iterator in source)
+      r = reduceIter(source, fn, acc)
+    else
+      r = reduceArray(source, fn, acc)
+  }
 
-  if (Symbol.iterator in source)
-    return reduceIter(source, fn, acc)
+  if (r === unknown)
+    return fn(acc, source as T, 0)
 
-  return reduceArray(source, fn, acc)
+  return r as R
 }
 
 async function reduceAsync<T, R>(
@@ -59,8 +68,10 @@ function reduceArray<T, R>(
   acc: R
 ) {
   const {length} = arr
+
   if (!length)
-    return acc
+    return unknown
+
   for (let i = 0; i < length; i++)
     acc = fn(acc, arr[i], i)
   return acc
