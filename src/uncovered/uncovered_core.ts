@@ -2,4 +2,4 @@ export {
   uncoveredMap
 }
 
-const uncoveredMap = new WeakMap<any, any>()
+const uncoveredMap = new WeakMap<any, Error>()

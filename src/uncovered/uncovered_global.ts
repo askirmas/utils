@@ -1,8 +1,8 @@
-import { uncoveredMap } from "./uncovered_core"
+import { uncoveredGlobalError } from "./uncovered_error"
 import { makeUncovered } from "./uncovered_make"
 
 export {
-  uncoveredGlobal
+  uncoveredGlobal,
+  uncoveredGlobalError
 }
-const uncoveredGlobal = makeUncovered("Uncovered Global")
-uncoveredMap.set(uncoveredGlobal, "Uncovered Global")
+const uncoveredGlobal = makeUncovered(uncoveredGlobalError)

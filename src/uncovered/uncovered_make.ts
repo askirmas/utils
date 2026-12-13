@@ -1,3 +1,4 @@
+import { isJsonPrimitive } from "../primitive"
 import { Require } from "../ts-utils.types"
 import { uncoveredMap } from "./uncovered_core"
 import { UncoveredError } from "./uncovered_error"
@@ -35,8 +36,9 @@ const proxyBase = {
 function makeUncovered(reason: string|Error = "Uncovered") {
   const obj = $create(proxyBase)
   // TODO Consider Wrap own error type like `Uncovered Origin`
-  //@ts-expect-error
-  , cause = Error(reason)
+  , cause = reason instanceof Error ? reason
+  : isJsonPrimitive(reason) ? Error(reason)
+  : Error("Uncovered", {"cause": reason})
 
   // Redundant?
   obj._cause = cause
