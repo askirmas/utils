@@ -33,12 +33,23 @@ describe(reduce.name, () => {
     )).toBe("first,string"))    
   })
 
+  it("array", () => {
+    const arring = () => [1, 2, 3]
+    expectTs(reduce(
+      arring(),
+      (acc, item, i) => (
+        acc[i] = item,
+        acc
+      ),
+      [0]
+    )).toStrictEqual(arring())
+  })
+
   it("array-like", () => {
     const arring = () => [1, 2, 3]
     expectTs(reduce(
       {...arring(), "length": arring().length},
       (acc, item, i) => (
-        //@ts-expect-error Coz reduce<unknown> somehow
         acc[i] = item,
         acc
       ),

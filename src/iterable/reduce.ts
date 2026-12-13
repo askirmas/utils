@@ -1,9 +1,15 @@
+import { unknown } from "../unknown"
+
 export {
   reduce
 }
 
-const unknown: unique symbol = Symbol("unknown")
+// TODO make configurable
+const ALLOW_ARRAYLIKE = true
 
+const {isArray: $isArray} = Array
+
+function reduce<T, R>(source: T[], fn: (acc: R, item: T, i: number) => R, acc: R): R
 function reduce<T, R>(source: ArrayLike<T>, fn: (acc: R, item: T, i: number) => R, acc: R): R
 function reduce<T, R>(source: Iterable<T>, fn: (acc: R, item: T, i: number) => R, acc: R): R
 function reduce<T, R>(source: AsyncIterable<T>, fn: (acc: R, item: T, i: number) => R, acc: R): Promise<R>
@@ -18,11 +24,12 @@ function reduce<T, R>(
   if (source && typeof source === "object") {
     if (Symbol.asyncIterator in source)
       r = reduceAsync(source, fn, acc)
-
+    else if ($isArray(source))
+      r = reduceArrayLike(source, fn, acc)
     else if (Symbol.iterator in source)
       r = reduceIter(source, fn, acc)
-    else
-      r = reduceArray(source, fn, acc)
+    else if (ALLOW_ARRAYLIKE)
+      r = reduceArrayLike(source, fn, acc)
   }
 
   if (r === unknown)
@@ -62,14 +69,14 @@ function reduceIter<T, R>(
   return acc
 }
 
-function reduceArray<T, R>(
+function reduceArrayLike<T, R>(
   arr: ArrayLike<T>,
   fn: (acc: R, item: T, i: number) => R,
   acc: R
 ) {
   const {length} = arr
 
-  if (!length)
+  if (typeof length !== "number")
     return unknown
 
   for (let i = 0; i < length; i++)
