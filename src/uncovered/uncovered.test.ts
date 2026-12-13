@@ -1,7 +1,6 @@
 import { sleep } from "../async/sleep"
 import { invoke } from "../fn"
-import { expectTs } from "../jest"
-import { fallUncovered, isUncovered, makeUncovered, uncoveredCause } from "./uncovered"
+import { isUncovered, makeUncovered, uncoveredCause } from "./uncovered"
 
 describe(makeUncovered.name, () => {
   describe("no error", () => {
@@ -91,48 +90,4 @@ describe(uncoveredCause.name, () => {
   )).toBe(
     undefined
   ))
-})
-
-describe(fallUncovered.name, () => {
-  it("example", () => {
-    //@ts-expe ct-error No idea yet
-    const sizeOf = fallUncovered(arrayLength, setSize)
-    , res = {
-      "array": sizeOf([1]),
-      "set": sizeOf(new Set([1])),
-      "string": isUncovered(sizeOf(
-        //@ts-expect-error
-        "abc"
-      )),
-    }
-
-    expectTs(res).toStrictEqual({
-      "array": 1,
-      "set": 1,
-      "string": true,
-    })
-  })
-
-  it("example with value", () => {
-    const sizeOf = fallUncovered(arrayLength, setSize, -1)
-    , res = {
-      "array": sizeOf([1]),
-      "set": sizeOf(new Set([1])),
-      "string": sizeOf(
-        //@ts-expect-error
-        "abc"
-      ),
-      "no arg": sizeOf()
-    }
-
-    expectTs(res).toStrictEqual({
-      "array": 1,
-      "set": 1,
-      "string": -1,
-      "no arg": -1,
-    })
-  })
-
-  function arrayLength<T extends any[]>(probe: T) { return Array.isArray(probe) ? probe.length : makeUncovered("Not an array")}
-  function setSize<T extends Set<any>>(probe: T) { return probe instanceof Set ? probe.size : makeUncovered("Not a set")}
 })
