@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { reshape } from "./reshape";
 
 describe(reshape.name, () => {
@@ -34,7 +35,7 @@ describe(reshape.name, () => {
     })
 
     expect(obj).toBe(result)
-    expect(result).toStrictEqual(expectation)
+    expectTs(result).toStrictEqual(expectation)
   })
 
   it("TDD swap values", () => {
@@ -46,7 +47,7 @@ describe(reshape.name, () => {
       "swap1": "swap2"
     })
 
-    expect(result).not.toStrictEqual({
+    expectTs(result).not.toStrictEqual({
       "swap1": 2,
       "swap2": 1
     })

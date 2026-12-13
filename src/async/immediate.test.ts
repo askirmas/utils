@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { immediate } from "./immediate";
 import { nextTick } from "./nextTick";
 
@@ -9,7 +10,7 @@ it("node event loop", async () => {
     nextTick().then(() => acc.push(nextTick.name)),
   ])
 
-  expect(acc).toStrictEqual([
+  expectTs(acc).toStrictEqual([
     nextTick.name,
     immediate.name
   ])

@@ -1,4 +1,5 @@
 import { toArray } from "../iterable/toArray"
+import { expectTs } from "../jest"
 import { makeAbort } from "./abort"
 import { iterToNop } from "./asyncToNop"
 import { parallel } from "./parallel"
@@ -73,7 +74,7 @@ describe(parallel.name, () => {
     for await (const item of signal(parallel([gen1(), gen2()]))) 
       collected.push(item)
 
-    expect(collected).toStrictEqual([
+    expectTs(collected).toStrictEqual([
       1, 1, 2
     ])
   })
@@ -87,7 +88,7 @@ describe(parallel.name, () => {
       }
     } catch (_) {}
 
-    expect(collected).toStrictEqual([
+    expectTs(collected).toStrictEqual([
       1, 1, -1, 3
     ])
   })
@@ -98,7 +99,7 @@ describe(parallel.name, () => {
       sleep(500).then(() => false)
     ])
 
-    expect(worked).toBe(true)
+    expectTs(worked).toBe(true)
   })
 
   it("with workers", async () => {

@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { WideStore } from "./wide_store";
 
 describe(WideStore.name, () => {
@@ -10,15 +11,15 @@ describe(WideStore.name, () => {
 
   beforeEach(() => store.reset())
 
-  it("Empty", () => expect(store.size).toBe(0))
+  it("Empty", () => expectTs(store.size).toBe(0))
 
-  it(store.get.name, () => expect(store
+  it(store.get.name, () => expectTs(store
     .get("a1")
   ).toBe(
     undefined
   ))
 
-  it(store.add.name, () => expect(store
+  it(store.add.name, () => expectTs(store
     .add({"id": "a1", "v": 1})
     .add({"id": "a1", "v": 2})
     .get("a1")
@@ -26,7 +27,7 @@ describe(WideStore.name, () => {
     {"id": "a1", "v": 1}
   ))        
 
-  it(store.set.name, () => expect(store
+  it(store.set.name, () => expectTs(store
     .set({"id": "a1", "v": 1})
     .set({"id": "a1", "v": 2})
     .get("a1")
@@ -34,7 +35,7 @@ describe(WideStore.name, () => {
     {"id": "a1", "v": 2}
   ))        
 
-  it(store.has.name, () => expect([
+  it(store.has.name, () => expectTs([
     store.has("a1"),
     store.add({"id": "a1", "v": 1}).has("a1"),
   ]).toStrictEqual([
@@ -43,16 +44,16 @@ describe(WideStore.name, () => {
   ]))
 
   describe(store.delete.name, () => {
-    it("Not exists 1", () => expect(store
+    it("Not exists 1", () => expectTs(store
       .delete("a1")
     ).toBe(undefined))
 
-    it("Not exists 2", () => expect(store
+    it("Not exists 2", () => expectTs(store
       .add({"id": "a11", "v": 1})
       .delete("a1")
     ).toBe(undefined))
 
-    it("Add", () => expect(store
+    it("Add", () => expectTs(store
       .add({"id": "a1", "v": 1})
       .delete("a1")
     ).toStrictEqual(
@@ -64,9 +65,9 @@ describe(WideStore.name, () => {
     store.add({"id": "a1", "v": 1}).delete("a1")
 
     //@ts-expect-error
-    expect(store.store).not.toStrictEqual({})
+    expectTs(store.store).not.toStrictEqual({})
     //@ts-expect-error
-    expect(store.store).toStrictEqual(
+    expectTs(store.store).toStrictEqual(
       new Map().set("a", new Map([["a1", new Map()]]))
     )
   })

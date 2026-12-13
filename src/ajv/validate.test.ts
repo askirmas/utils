@@ -1,4 +1,5 @@
 import { ObjectId } from "mongodb";
+import { expectTs } from "../jest";
 import { reparse } from "../json";
 import type { Schema2Ts } from "../ts-utils.types";
 import type { Arg0 } from "../types/fn.types";
@@ -14,7 +15,7 @@ describe(validate.name, () => {
     it("with default", () => {
       const data = {}
 
-      expect({
+      expectTs({
         "valid": validate({
           "type": "object",
           "required": ["r+d+", "r-d+"],
@@ -33,7 +34,7 @@ describe(validate.name, () => {
       })
     })
 
-    it("required without default", () => expect(() =>
+    it("required without default", () => expectTs(() =>
       validate({
         "type": "object",
         "required": ["r+d-"],
@@ -41,7 +42,7 @@ describe(validate.name, () => {
     )).toThrow())
   })
 
-  it("primitive + object", () => expect(validate(
+  it("primitive + object", () => expectTs(validate(
     {
       "type": "array",
       "items": {
@@ -78,7 +79,7 @@ describe(pushErrors.name, () => {
       pushErrors(errs, e.errors, "id")
     }
 
-    expect(errs).toStrictEqual({
+    expectTs(errs).toStrictEqual({
       "#/additionalProperties": {
         "must NOT have additional properties": {
           "values": new Set(["c", "d"]),
@@ -110,7 +111,7 @@ describe(pushErrors.name, () => {
         pushErrors(errs, e.errors, i)
       }
 
-    expect(errs).toStrictEqual({
+    expectTs(errs).toStrictEqual({
       "#/properties/str/type": {
         "must be string": {
           "ids": new Set([0, 1, 3]),
@@ -146,7 +147,7 @@ describe(pushErrors.name, () => {
       pushErrors(errs, e.errors, "id", probe => typeof probe === "string" && /^[^@]+@[^@]+$/.test(probe))
     }
 
-    expect(errs).toStrictEqual({
+    expectTs(errs).toStrictEqual({
       "#/items/type": {
         "must be number": {
           "ids": new Set(["id"]),
@@ -161,19 +162,19 @@ describe(pushErrors.name, () => {
 })
 
 describe("$ts", () => {
-  it("Unknown `$ts` value", () => expect(() =>
+  it("Unknown `$ts` value", () => expectTs(() =>
     validate({"$ts": "abc",}, "abc")
   ).toThrow("$ts: unknown"))
 
-  it("No coercion - negative", () => expect(() =>
+  it("No coercion - negative", () => expectTs(() =>
     validate({"$ts": "Date",}, "abc")
   ).toThrow('data must pass "$ts" keyword validation'))
 
-  it("No coercion - positive", () => expect(
+  it("No coercion - positive", () => expectTs(
     validate({"$ts": "Date",}, new Date())
   ).toBe(true))
 
-  it("With coercion - positive", () => expect(
+  it("With coercion - positive", () => expectTs(
     validate({"$ts": "Date",}, new Date(), undefined, validatorWithCoerceTypes)
   ).toBe(true))
 
@@ -203,7 +204,7 @@ describe("$ts", () => {
 
       validate(schema, payload, undefined, validatorWithCoerceTypes)
 
-      expect(payload).toStrictEqual(data)
+      expectTs(payload).toStrictEqual(data)
     })
 
     it("tricky", () => {
@@ -267,7 +268,7 @@ describe("transform", () => {
     }
 
     validate(schema, payload);
-    expect(payload).toStrictEqual({
+    expectTs(payload).toStrictEqual({
       "strings": ["abc", "123"]
     })
   })
@@ -312,7 +313,7 @@ describe("cleanup empty", () => {
     validateWithCoerce(schema, payload)
     const schemaStr2 = JSON.stringify(schema)
 
-    expect({
+    expectTs({
       "mutatesFirst": schemaStr0 !== schemaStr1,
       "immutatesSecond": schemaStr1 === schemaStr2,
     }).toStrictEqual({

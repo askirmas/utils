@@ -2,6 +2,7 @@ import {
   recreateTestCollection,
   testDependencies
 } from "../../dependency.testing";
+import { expectTs } from "../../jest";
 import { seekOneRandom } from "./seekOne-randomWeighted";
 
 const {
@@ -37,7 +38,7 @@ describe(seekOneRandom.name, () => {
       {"weightExpr": "$w"},
     )
 
-    expect(found).toBeFalsy()
+    expectTs(found).toBeFalsy()
   })
 
   it("check occurance", async () => {
@@ -61,6 +62,6 @@ describe(seekOneRandom.name, () => {
       * weights.reduce((acc, w) => acc + w, 0)
     ))
 
-    expect(occurances).toStrictEqual(weights)
+    expectTs(occurances).toStrictEqual(weights)
   })
 })

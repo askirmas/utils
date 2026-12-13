@@ -1,6 +1,6 @@
 import { durate } from "../durate";
 import { idfn } from "../fn";
-import { expectInRange } from "../jest";
+import { expectInRange, expectTs } from "../jest";
 import {
   fill
 } from "./fill";
@@ -55,7 +55,7 @@ describe(fill.name, () => {
       })
   })
 
-  it("primitive", () => expect(
+  it("primitive", () => expectTs(
     fill(2, 0)
   ).toStrictEqual(
     [0, 0]
@@ -72,7 +72,7 @@ describe(fill.name, () => {
     ]
 
     tsCheck
-    expect(filled).toStrictEqual(["string", "string"])
+    expectTs(filled).toStrictEqual(["string", "string"])
   })
 
   it.todo("typing of idfn")
@@ -102,8 +102,8 @@ describe(Array.prototype.map, () => {
       , r2 = map(arr, idfn)
       , manual = endManual()
 
-      expect(r1).toStrictEqual(r2)
-      expect(native).toBeLessThan(manual)  
+      expectTs(r1).toStrictEqual(r2)
+      expectTs(native).toBeLessThan(manual)  
     })
   }
 })

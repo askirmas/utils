@@ -1,4 +1,5 @@
 import { ObjectId } from "mongodb";
+import { expectTs } from "../../jest";
 import { appendVirtuals } from "../../object/virtuals-append";
 import { desugarForFind } from "./desugar";
 
@@ -27,7 +28,7 @@ describe(desugarForFind.name, () => {
       }
     )
 
-    expect(desugarForFind(payload)).toStrictEqual({
+    expectTs(desugarForFind(payload)).toStrictEqual({
       "$match": {
         "prop": "val",
         "arr1": 1,

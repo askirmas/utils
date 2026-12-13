@@ -7,6 +7,7 @@ export {
 
 const {isArray: $isArray} = Array
 
+/** @deprecated too similar to reduce() */
 function forEach<S extends any[]>(
   source: S,
   cb: (item: Itered<S>, k: number, self: S) => unknown

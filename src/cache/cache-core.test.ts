@@ -1,5 +1,6 @@
 import { fill } from "../array/fill";
 import { toArray } from "../iterable/toArray";
+import { expectTs } from "../jest";
 import { Arg0 } from "../types/fn.types";
 import { cacheCall, cacheClear, cacheControl } from "./cache-core";
 import { freeze } from "./freeze";
@@ -23,7 +24,7 @@ describe(cacheCall.name, () => {
     , r11 = fns.argsCached(1)
     , r12 = fns.argsCached(1)
 
-    expect({
+    expectTs({
       "r0eq": r01 === r02,
       "r1eq": r11 === r12,
       "r0": r01,
@@ -53,9 +54,9 @@ describe(cacheCall.name, () => {
         , res1 = fns.arrCached(2, 0)
         , res2 = fns.arrCached(2, 0)
 
-        expect(res1).toStrictEqual(res2)
-        expect(res1 === res2).toBe(USE_CACHE)
-        expect(calls).toBe(USE_CACHE ? 1 : 2)
+        expectTs(res1).toStrictEqual(res2)
+        expectTs(res1 === res2).toBe(USE_CACHE)
+        expectTs(calls).toBe(USE_CACHE ? 1 : 2)
       })
 
       it("obj", () => {
@@ -72,9 +73,9 @@ describe(cacheCall.name, () => {
         , res1 = fns.objCached(2)
         , res2 = fns.objCached(2)
 
-        expect(res1).toStrictEqual(res2)
-        expect(res1 === res2).toBe(USE_CACHE)
-        expect(calls).toBe(USE_CACHE ? 1 : 2)
+        expectTs(res1).toStrictEqual(res2)
+        expectTs(res1 === res2).toBe(USE_CACHE)
+        expectTs(calls).toBe(USE_CACHE ? 1 : 2)
       })
     }))
   )
@@ -99,8 +100,8 @@ describe(cacheCall.name, () => {
       const res2 = toArray(fns.iterCached(2))
       , res3 = toArray(fns.iterCached(2))
 
-      expect(res2).toBe(res3)
-      expect(calls).toBe(1)
+      expectTs(res2).toBe(res3)
+      expectTs(calls).toBe(1)
     })
 
     it("concurrent doesn't mess things", () => {
@@ -132,13 +133,13 @@ describe(cacheCall.name, () => {
       const cached1 = toArray(fns.iterCached(n))
       , cached2 = toArray(fns.iterCached(n))
 
-      expect(cached1).toBe(cached2)
-      expect({first, resFresh, resStarted}).toStrictEqual({
+      expectTs(cached1).toBe(cached2)
+      expectTs({first, resFresh, resStarted}).toStrictEqual({
         "first": {"value": 0, "done": false},
         "resFresh": Array.from({"length": n}, (_, i) => i),
         "resStarted": Array.from({"length": n - 1}, (_, i) => i + 1),
       })
-      expect({
+      expectTs({
         calls,
         yields,
         yielded,
@@ -178,7 +179,7 @@ describe(cacheCall.name, () => {
       , manualIncs = fill(2, () => fns.incCached(manualObj))
       , reusableIncs = fill(2, () => fns.incCached(reusable))
 
-      expect({
+      expectTs({
         "cached": cachedIncs[0] === cachedIncs[1],
         "manual": manualIncs[0] === manualIncs[1],
         "reusable": reusableIncs[0] === reusableIncs[1],

@@ -1,3 +1,5 @@
+import { expectTs } from "../jest"
+
 export { }
 
 type Source1 = {
@@ -17,5 +19,5 @@ const patches: Record<string, Shredded<Source1>> = {
   "Undef b": {"a": undefined}
 }
 
-it("", () => expect(patches).not.toBe(null))
+it("", () => expectTs(patches).not.toBe(null))
 

@@ -2,6 +2,7 @@ import {
   recreateTestCollection,
   testDependencies
 } from "../../dependency.testing";
+import { expectTs } from "../../jest";
 import type { Arg1 } from "../../types/fn.types";
 import { seekOneNext } from "./seekOne-next";
 
@@ -42,8 +43,10 @@ describe(seekOneNext.name, () => {
     , second = await seekOneNext(coll, seekParams, first!)
     , third = await seekOneNext(coll, seekParams, second!)
     
-    expect([first, second, third]).toStrictEqual([
+    expectTs([first, second, third]).toStrictEqual([
+      //@ts-expect-error TODO $project
       {"id": 0},
+      //@ts-expect-error TODO $project
       {"id": 1},
       null
     ])

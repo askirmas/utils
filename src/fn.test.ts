@@ -8,35 +8,36 @@ import {
   renameFn,
   trueFn
 } from "./fn";
+import { expectTs } from "./jest";
 
 describe(renameFn.name, () => {
-  it("anon", () => expect(renameFn(
+  it("anon", () => expectTs(renameFn(
     "renamed",
     () => {}
   ).name).toBe("renamed"))
 
-  it("named", () => expect(renameFn(
+  it("named", () => expectTs(renameFn(
     "renamed",
     function named() {}
   ).name).toBe("renamed"))
 })
 
 describe(deanon.name, () => {
-  it("anon", () => expect(deanon(
+  it("anon", () => expectTs(deanon(
     "renamed",
     () => {}
   ).name).toBe("renamed"))
 
-  it("named", () => expect(deanon(
+  it("named", () => expectTs(deanon(
     "renamed",
     function named() {}
   ).name).toBe("named"))
 })
 
-it(nop.name, () => expect(nop(1, 2, 3)).toBe(undefined))
+it(nop.name, () => expectTs(nop(1, 2, 3)).toBe(undefined))
 it(nopPromise.name, async () => {
   const prom = nopPromise(1, 2, 3)
-  expect({
+  expectTs({
     "isProm": prom instanceof Promise,
     "return": await prom
   }).toStrictEqual({
@@ -47,16 +48,16 @@ it(nopPromise.name, async () => {
 
 it(idfn.name, () => {
   const x = {}
-  expect(idfn(x)).toBe(x)
+  expectTs(idfn(x)).toBe(x)
 })
 
-it(trueFn.name, () => expect(trueFn()).toBe(true))
+it(trueFn.name, () => expectTs(trueFn()).toBe(true))
 
-it(invoke.name, () => expect(invoke(
+it(invoke.name, () => expectTs(invoke(
   () => 1
 )).toBe(1))
 
-it(pipe.name, () => expect(pipe(
+it(pipe.name, () => expectTs(pipe(
   1,
   x => ({"x": x + 1}),
   obj => `${obj.x}`,

@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import {
   sort
 } from "./sort";
@@ -5,7 +6,7 @@ import {
 beforeEach(() => gc!())
 
 describe(sort.name, () => {
-  it("demo", () => expect(sort(
+  it("demo", () => expectTs(sort(
     [
       {"key": "a", "value": 1, "id": 3},
       {"key": "b", "value": 2, "id": 4},

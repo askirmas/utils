@@ -5,7 +5,7 @@ import {
   start,
   stop
 } from "./durate"
-import { expectInRange } from "./jest"
+import { expectInRange, expectTs } from "./jest"
 import type {
   Dict,
   Entry
@@ -71,7 +71,7 @@ describe("perf", () => {
               }
             }
 
-            source instanceof Map && expect(source.size).toBe(objs.length)
+            source instanceof Map && expectTs(source.size).toBe(objs.length)
           })
         })
 
@@ -158,14 +158,14 @@ describe("perf", () => {
       it("set", () => {
         const {map_native, obj_native} = measures.set
 
-        expect(map_native.n).toBe(obj_native.n)
+        expectTs(map_native.n).toBe(obj_native.n)
         expectInRange(obj_native.t / map_native.t, 1.4, 4.4)
       })
 
       it("rewrite", () => {
         const {map_native, obj_native} = measures.rewrite
 
-        expect(map_native.n).toBe(obj_native.n)
+        expectTs(map_native.n).toBe(obj_native.n)
         expectInRange(obj_native.t / map_native.t, 0.4, 0.8)
       })
 
@@ -173,25 +173,25 @@ describe("perf", () => {
       it("getY", () => {
         const {map_native, obj_native} = measures.getY
 
-        expect(map_native.n).toBe(obj_native.n)
+        expectTs(map_native.n).toBe(obj_native.n)
         expectInRange(obj_native.t / map_native.t, 2.1, 4.6)
       })
 
       it("getN", () => {
         const {map_native, obj_native} = measures.getN
 
-        expect(map_native.n).toBe(obj_native.n)
+        expectTs(map_native.n).toBe(obj_native.n)
         expectInRange(obj_native.t / map_native.t, 4.5, 15)
       })
 
       it("values", () => {
         const {map_native, obj_native} = measures.values
 
-        expect(map_native.n).toBe(obj_native.n)
+        expectTs(map_native.n).toBe(obj_native.n)
         expectInRange(obj_native.t / map_native.t, 8, 60)
       })
     })
   })
 })
 
-describe("gc", () => it("gc", () => expect(gced).toBe(16)))
+describe("gc", () => it("gc", () => expectTs(gced).toBe(16)))

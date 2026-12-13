@@ -1,6 +1,7 @@
 import { fill } from "../array/fill";
 import { idfn, invoke } from "../fn";
 import { toArray } from "../iterable/toArray";
+import { expectTs } from "../jest";
 import { iterToNop } from "./asyncToNop";
 import { Channel, makeChannel } from "./channel";
 import { sleep } from "./sleep";
@@ -26,7 +27,7 @@ describe(makeChannel.name, () => {
         Promise.all(fill(2, i => reader(channel, receivers[i], sleepTime)))
       ])
   
-      expect(receivers).toStrictEqual([
+      expectTs(receivers).toStrictEqual([
         [0, 2, 4],
         [1, 3, 5],
       ])
@@ -55,11 +56,11 @@ describe(makeChannel.name, () => {
       }
     })
 
-    expect(await pushing?.catch(idfn)).toMatchObject({
+    expectTs(await pushing?.catch(idfn)).toMatchObject({
       "message": expect.any(String)
     })
 
-    expect(after).toMatchObject({
+    expectTs(after).toMatchObject({
       "message": expect.any(String)
     })
   })
@@ -71,7 +72,7 @@ describe(makeChannel.name, () => {
     channel.push({"value": "ok"})
     setTimeout(() => channel.close(), 100)
     
-    expect(await reading).toStrictEqual(["ok"])
+    expectTs(await reading).toStrictEqual(["ok"])
   })
 })
 

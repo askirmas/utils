@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { pick } from "./pick";
 
 describe(pick.name, () => {
@@ -9,16 +10,18 @@ describe(pick.name, () => {
       ["a", "c"]
     )
 
-    expect(result).toStrictEqual({
+    //@ts-expect-error
+    expectTs(result).toStrictEqual({
       "a": 1,
       "c": undefined
     })
   })
   
-  it("with target", () => expect(pick(
+  it("with target", () => expectTs(pick(
     source,
     ["a", "c"],
     {"a": 2, "b": 2, "c": 2} as typeof source
+    //@ts-expect-error
   )).toStrictEqual({
     "a": 1,
     "b": 2,

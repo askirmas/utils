@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { shallowCopy, shallowCopyItems } from "./copy-shallow";
 
 describe(shallowCopy.name, () => {
@@ -7,7 +8,7 @@ describe(shallowCopy.name, () => {
 
     result.a = 2
 
-    expect({
+    expectTs({
       source,
       result,
     }).toStrictEqual({
@@ -23,7 +24,7 @@ describe(shallowCopy.name, () => {
 
     result.a = 2
 
-    expect({
+    expectTs({
       source,
       target,
       result,
@@ -40,7 +41,7 @@ describe(shallowCopy.name, () => {
 
     result[0] = 2
 
-    expect({
+    expectTs({
       source,
       result,
     }).toStrictEqual({
@@ -59,7 +60,7 @@ describe(shallowCopy.name, () => {
 
     result[0] = 2
 
-    expect({
+    expectTs({
       source,
       target,
       result,
@@ -70,26 +71,32 @@ describe(shallowCopy.name, () => {
     })
   })
 
-  it("TBD Map", () => expect(() => shallowCopy(
+  it("TBD Map", () => expectTs(() => shallowCopy(
     new Map([["a", 1]])
   )).toThrow())
 
   describe("exceptions", () => {
-    it("null", () => expect(shallowCopy(
+    it("null", () => expectTs(shallowCopy(
       //@ts-expect-error
       null
+      //@ts-expect-error
     )).toBe(null))
   })
 })
 
 describe(shallowCopyItems.name, () => {
+  type Item = Partial<{
+    "a": number
+    "b": number
+  }>
+
   it("target", () => {
     const source = [{"a": 1}]
     , result = shallowCopyItems(source,)
 
     result[0].a = 2
 
-    expect({
+    expectTs({
       source,
       result
     }).toStrictEqual({
@@ -99,19 +106,17 @@ describe(shallowCopyItems.name, () => {
   })
 
   it("example + target", () => {
-    const source = [{"a": 1}]
-    , target = [{"b": 0}]
+    const source: Item[] = [{"a": 1}]
+    , target: Item[] = [{"b": 0}]
     , result = shallowCopyItems(
       source,
-      //@ts-expect-error Later
       target
     )
 
-    //@ts-expect-error Later
     result[0].b = 1
     result[1].a = 2
 
-    expect({
+    expectTs({
       source,
       target,
       result
@@ -123,11 +128,11 @@ describe(shallowCopyItems.name, () => {
   })
 
   describe("exception", () => {
-    it("null", () => expect(shallowCopyItems(
+    it("null", () => expectTs(shallowCopyItems(
       null
     )).toBe(null))
 
-    it("not array - fallback to copy", () => expect(shallowCopyItems(
+    it("not array - fallback to copy", () => expectTs(shallowCopyItems<Item>(
       {"a": 1},
       {"b": 2}
     )).toStrictEqual({

@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { patchDeep2 } from "./patch-deep2";
 
 describe(patchDeep2.name, () => {
@@ -21,16 +22,17 @@ describe(patchDeep2.name, () => {
       const source = sourcing()
       , target = {}
       , resp = patchDeep2(source, patch, target)
-      expect(resp).toStrictEqual(expectation)
-      expect(target).toBe(resp)
-      expect(source).toStrictEqual(sourcing())
+      expectTs(resp).toStrictEqual(expectation)
+      expectTs(target).toBe(resp)
+      expectTs(source).toStrictEqual(sourcing())
     })
 
     it("mutable", () => {
       const source = sourcing()
       , resp = patchDeep2(source, patch)
-      expect(resp).toStrictEqual(expectation)
-      expect(source).toBe(resp)
+      expectTs(resp).toStrictEqual(expectation)
+      //@ts-expect-error
+      expectTs(source).toBe(resp)
     })
   })
 
@@ -56,17 +58,20 @@ describe(patchDeep2.name, () => {
       , target = {}
       //@ts-expect-error
       , resp = patchDeep2(source, patch, target)
-      expect(resp).toStrictEqual(expectation)
-      expect(target).toBe(resp)
-      expect(source).toStrictEqual(sourcing())
+      //@ts-expect-error
+      expectTs(resp).toStrictEqual(expectation)
+      expectTs(target).toBe(resp)
+      expectTs(source).toStrictEqual(sourcing())
     })
 
     it("mutable", () => {
       const source = sourcing()
       //@ts-expect-error
       , resp = patchDeep2(source, patch)
-      expect(resp).toStrictEqual(expectation)
-      expect(source).toBe(resp)
+      //@ts-expect-error
+      expectTs(resp).toStrictEqual(expectation)
+      //@ts-expect-error
+      expectTs(source).toBe(resp)
     })
   })
 
@@ -104,17 +109,20 @@ describe(patchDeep2.name, () => {
       , target = {}
       //@ts-expect-error
       , resp = patchDeep2(source, patch, target)
-      expect(resp).toStrictEqual(expectation)
-      expect(target).toBe(resp)
-      expect(source).toStrictEqual(sourcing())
+      //@ts-expect-error later
+      expectTs(resp).toStrictEqual(expectation)
+      expectTs(target).toBe(resp)
+      expectTs(source).toStrictEqual(sourcing())
     })
 
     it("mutable", () => {
       const source = sourcing()
       //@ts-expect-error
       , resp = patchDeep2(source, patch)
-      expect(resp).toStrictEqual(expectation)
-      expect(source).toBe(resp)
+      //@ts-expect-error later
+      expectTs(resp).toStrictEqual(expectation)
+      //@ts-expect-error later
+      expectTs(source).toBe(resp)
     })
   })
 

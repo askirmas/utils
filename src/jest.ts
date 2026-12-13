@@ -28,11 +28,14 @@ function expectInRange(n: number, min: number, max: number) {
   }
 }
 
+type Statement = ReturnType<jest.Expect> // not typeof expect
+type ExpResTs<T> = Replace<Statement, {
+  "toStrictEqual": (exp: T) => ReturnType<Statement["toStrictEqual"]>
+  "toEqual": (exp: T) => ReturnType<Statement["toEqual"]>
+  "toBe": (exp: T) => ReturnType<Statement["toBe"]>
+}>
 function expectTs<T>(probe: T) {
   const statement = expect(probe)
-  return statement as Replace<typeof statement, {
-    "toStrictEqual": (exp: T) => ReturnType<typeof statement.toStrictEqual>
-    "toEqual": (exp: T) => ReturnType<typeof statement.toStrictEqual>
-    "toBe": (exp: T) => ReturnType<typeof statement.toStrictEqual>
-  }>
+  return statement as ExpResTs<T>
 }
+

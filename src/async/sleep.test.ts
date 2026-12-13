@@ -1,4 +1,5 @@
 import { durate } from "../durate";
+import { expectTs } from "../jest";
 import { sleep } from "./sleep";
 
 describe(sleep.name, () => {
@@ -9,7 +10,7 @@ describe(sleep.name, () => {
     await sleep(time)
     const duration = end()
     
-    expect(duration).toBeGreaterThan(time - 1)
-    expect(duration).toBeLessThan(time + 10)
+    expectTs(duration).toBeGreaterThan(time - 1)
+    expectTs(duration).toBeLessThan(time + 10)
   })
 })

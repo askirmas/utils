@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { forIn } from "../object/forIn";
 import { getDef } from "./getDef";
 import { setDel } from "./setDel";
@@ -6,14 +7,14 @@ describe("getters", () => {
   describe("primivites => undefined", () => {
     for (const primitive of [null, "string"]) describe(`${primitive}`, () => {
       //@ts-expect-error
-      it(setDel.name, () => expect(setDel(primitive, 1)).toBe(undefined))
+      it(setDel.name, () => expectTs(setDel(primitive, 1)).toBe(undefined))
       //@ts-expect-error
-      it(getDef.name, () => expect(getDef(primitive, 1)).toBe(undefined))
+      it(getDef.name, () => expectTs(getDef(primitive, 1)).toBe(undefined))
     })
   })
 
   describe("function - call", () => {
-    it(setDel.name, () => expect({
+    it(setDel.name, () => expectTs({
       "1": setDel(sum, 1, undefined),
       "1,2": setDel(sum, 1, 2),
     }).toStrictEqual({
@@ -21,7 +22,7 @@ describe("getters", () => {
       "1,2": 3,
     }))
 
-    it(getDef.name, () => expect({
+    it(getDef.name, () => expectTs({
       "1": getDef(sum, 1),
       "1,2": getDef(sum, 1, 2),
     }).toStrictEqual({
@@ -38,7 +39,7 @@ describe("getters", () => {
   } as const, ([sourcing, key, val1, val2], title) => describe(title, () => {
     it(setDel.name, () => {
       const source: any = sourcing()
-      expect([
+      expectTs([
         {"start": setDel(source, key, undefined)},
         {"set1": setDel(source, key, val1)},
         {"got1": setDel(source, key, undefined)},
@@ -60,7 +61,7 @@ describe("getters", () => {
 
     it(getDef.name, () => {
       const source: any = sourcing()
-      expect([
+      expectTs([
         {"start": getDef(source, key)},
         {"skippable": getDef(source, key, () => undefined)},
         {"gotSkippable": getDef(source, key)},           

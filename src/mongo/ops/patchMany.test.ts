@@ -1,5 +1,6 @@
 import { recreateTestCollection, testDependencies } from "../../dependency.testing";
 import { toArray } from "../../iterable/toArray";
+import { expectTs } from "../../jest";
 import { patchMany } from "./patchMany";
 
 const {
@@ -37,7 +38,7 @@ describe(patchMany.name, () => {
         {"userId": user1},    
       ))
 
-      expect(resp).toMatchObject(items)
+      expectTs(resp).toMatchObject(items)
     })
 
     it("2. change & del & new & empty", async () => {

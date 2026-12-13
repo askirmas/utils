@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { $all } from "./all";
 
 describe($all.name, () => {
@@ -10,7 +11,7 @@ describe($all.name, () => {
       "promStr": Promise.resolve("2"),
     })
 
-    expect(result).toStrictEqual({
+    expectTs(result).toStrictEqual({
       "number": 1,
       "promStr": "2",
     })

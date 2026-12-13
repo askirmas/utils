@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { forIn } from "../object/forIn";
 import { has } from "./has";
 
@@ -6,7 +7,7 @@ describe(has.name, () => {
     "null": null,
     "primitive": "primitive",
     "fn": () => {},
-  }, (val, title) => it(title, () => expect(has(
+  }, (val, title) => it(title, () => expectTs(has(
     //@ts-expect-error
     val, 1
   )).toBe(undefined))))
@@ -27,7 +28,7 @@ describe(has.name, () => {
       new Set(["a"]),
       {"a": true, "b": false, "size": false}
     ],
-  }, ([source, asserts], title) => it(title, () => expect(
+  }, ([source, asserts], title) => it(title, () => expectTs(
     //@ts-expect-error
     forIn(asserts, (_, k) => has(source, k))
   ).toStrictEqual(asserts)))

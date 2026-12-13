@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { forIn } from "../object/forIn";
 import { includes } from "./includes";
 
@@ -5,7 +6,7 @@ describe(includes.name, () => {
   describe("exceptions => undefined", () => void forIn({
     "null": null,
     "fn": () => {},
-  }, (val, title) => it(title, () => expect(includes(
+  }, (val, title) => it(title, () => expectTs(includes(
     val, 1
   )).toBe(undefined))))
 
@@ -34,7 +35,7 @@ describe(includes.name, () => {
       "primitive",
       {"primitive": true, "p": false, "length": false}
     ]
-  }, ([source, asserts], title) => it(title, () => expect(
+  }, ([source, asserts], title) => it(title, () => expectTs(
     //@ts-expect-error
     forIn(asserts, (_, k) => includes(source, k))
   ).toStrictEqual(asserts)))

@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { makeObjectQueue } from "./queue-object";
 
 describe(makeObjectQueue.name, () => {
@@ -11,7 +12,7 @@ describe(makeObjectQueue.name, () => {
     {"val": 2},
   ]
 
-  it("0.0 check", () => expect(
+  it("0.0 check", () => expectTs(
     queue
   ).toMatchObject({
     "length": 0,
@@ -19,13 +20,13 @@ describe(makeObjectQueue.name, () => {
     "head": undefined,
   }))
 
-  it(`0.1 ${queue.shift.name} on empty`, () => expect(
+  it(`0.1 ${queue.shift.name} on empty`, () => expectTs(
     queue.shift()
   ).toBe(
     null
   ))
 
-  it(`0.2 ${queue.push.name} nothing`, () => expect(
+  it(`0.2 ${queue.push.name} nothing`, () => expectTs(
     queue.push()
   ).toBe(
     null
@@ -34,7 +35,7 @@ describe(makeObjectQueue.name, () => {
   it(`1.0 ${queue.push.name} one and only`, () => {
     const pushedResp = queue.push(...items)
 
-    expect({
+    expectTs({
       pushedResp,
       queue,
     }).toStrictEqual({
@@ -50,7 +51,7 @@ describe(makeObjectQueue.name, () => {
   it(`1.1 ${queue.shift.name} one and only`, () => {
     const shifted = items.map(() => queue.shift())
 
-    expect({
+    expectTs({
       shifted,
       queue,
     }).toStrictEqual({
@@ -66,7 +67,7 @@ describe(makeObjectQueue.name, () => {
   it(`2. ${queue.clear.name}`, () => {
     queue.push(items[0])
     queue.clear()
-    expect({
+    expectTs({
       queue,
       "shifted": queue.shift(),
     }).toStrictEqual({

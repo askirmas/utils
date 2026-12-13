@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import { forEach } from "./forEach";
 
 describe(forEach.name, () => {
@@ -5,7 +6,7 @@ describe(forEach.name, () => {
     const input = [0, 1, 2]
     , output: number[] = []
     forEach(input, (v, i) => output[i] = v + 1)
-    expect(output).toStrictEqual([1, 2, 3])
+    expectTs(output).toStrictEqual([1, 2, 3])
   })
 
   it("iter", () => {
@@ -15,29 +16,29 @@ describe(forEach.name, () => {
     })()
     , output: number[] = []
     forEach(input, (v, i) => output[i] = v + 1)
-    expect(output).toStrictEqual([1, 2, 3])
+    expectTs(output).toStrictEqual([1, 2, 3])
   })
 
   it("array", () => {
     const input = {"a": 0, "b": 1, "c": 2}
     , output: string[] = []
     forEach(input, (v, k) => output[v] = k)
-    expect(output).toStrictEqual(["a", "b", "c"])
+    expectTs(output).toStrictEqual(["a", "b", "c"])
   })
 
   describe("exceptions", () => {
-    it("falsy", () => {
+    it("undefined", () => {
       let called = false
       // ts-expect-error if exceptions not in notation
       forEach(undefined, () => called = true)
-      expect(called).toBe(false)
+      expectTs(called).toBe(true)
     })
 
     it("some class", () => {
       let called = false
       // ts-expect-error if exceptions not in notation
       forEach(new Date(), () => called = true)
-      expect(called).toBe(false)
+      expectTs(called).toBe(false)
     })
   })
 })

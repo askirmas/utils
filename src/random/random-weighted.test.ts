@@ -1,11 +1,11 @@
 import { idfn } from "../fn"
-import { expectInRange, ExpectShape } from "../jest"
+import { expectInRange, ExpectShape, expectTs } from "../jest"
 import { forIn } from "../object/forIn"
 import type { Arg0 } from "../types/fn.types"
 import { randomWeighted } from "./random-weighted"
 
 describe(randomWeighted.name, () => {
-  it("empty", () => expect(randomWeighted(
+  it("empty", () => expectTs(randomWeighted(
     []
   )).toBe(undefined))
 
@@ -17,7 +17,7 @@ describe(randomWeighted.name, () => {
     ] satisfies Arg0<typeof randomWeighted>
     , res = randomWeighted(groups)
 
-    expect(res).toStrictEqual({
+    expectTs(res).toStrictEqual({
       "weight": expect.any(Number),
       "index": expect.any(Number),
       "w": expect.any(Number),
@@ -25,13 +25,13 @@ describe(randomWeighted.name, () => {
   })
 
   describe("exceptions", () => {
-    it("empty array", () => expect(randomWeighted(
+    it("empty array", () => expectTs(randomWeighted(
       []
     )).toBe(
       undefined
     ))
 
-    it("with unprocessable values", () => expect(randomWeighted([
+    it("with unprocessable values", () => expectTs(randomWeighted([
       {"count": 0, "weight": 1},
       {"count": -1, "weight": 1},
       {"count": 1, "weight": 0},
@@ -65,7 +65,7 @@ describe(randomWeighted.name, () => {
         counts[w] = (counts[w] || 0) + 1
       }
 
-      expect(counts.length).toBe(2)
+      expectTs(counts.length).toBe(2)
       const wfn = weightFn || idfn
       , expectedRatio = wfn(groups[1].weight) / wfn(groups[0].weight)
       expectInRange(counts[1] / counts[0], 0.9*expectedRatio, 1.1*expectedRatio)

@@ -1,16 +1,17 @@
+import { expectTs } from "../jest"
 import { patchDeep } from "./patch-deep"
 
 describe(patchDeep.name, () => {
-  it("primitive", () => expect(patchDeep("a", "b")).toBe("b"))
+  it("primitive", () => expectTs(patchDeep("a", "b")).toBe("b"))
 
   describe("singleton", () => {
     const source = {"a": "a"}
 
-    it("same", () => expect(patchDeep(source, source)).toBe(source))
-    it("clone", () => expect(patchDeep(source, {...source})).toBe(source))
-    it("empty", () => expect(patchDeep(source, {})).toBe(source))
-    it("no patch", () => expect(patchDeep(source, undefined)).toBe(source))
-    it("patch", () => expect(patchDeep({} as typeof source, source)).toBe(source))
+    it("same", () => expectTs(patchDeep(source, source)).toBe(source))
+    it("clone", () => expectTs(patchDeep(source, {...source})).toBe(source))
+    it("empty", () => expectTs(patchDeep(source, {})).toBe(source))
+    it("no patch", () => expectTs(patchDeep(source, undefined)).toBe(source))
+    it("patch", () => expectTs(patchDeep({} as typeof source, source)).toBe(source))
   })
 
   describe("array", () => {
@@ -18,9 +19,9 @@ describe(patchDeep.name, () => {
     , p1 = ["b"]
     , more = ["a", "b"]
 
-    it("clone", () => expect(patchDeep(arr, ["a"])).toBe(arr))
-    it("overwrite", () => expect(patchDeep(arr, p1)).toBe(p1))
-    it("patch", () => expect(patchDeep(arr, more)).toBe(more))
+    it("clone", () => expectTs(patchDeep(arr, ["a"])).toBe(arr))
+    it("overwrite", () => expectTs(patchDeep(arr, p1)).toBe(p1))
+    it("patch", () => expectTs(patchDeep(arr, more)).toBe(more))
   })
 
   it("assoc", () => {
@@ -51,7 +52,9 @@ describe(patchDeep.name, () => {
       "add": "add"
     }
 
-    expect(patchDeep(source, patch)).toStrictEqual(merged)
-    expect(patchDeep({"deep": source}, {"deep": patch})).toStrictEqual({"deep": merged})
+    //@ts-expect-error later
+    expectTs(patchDeep(source, patch)).toStrictEqual(merged)
+    //@ts-expect-error later
+    expectTs(patchDeep({"deep": source}, {"deep": patch})).toStrictEqual({"deep": merged})
   })  
 })

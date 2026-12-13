@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import type { Id } from "../ts-utils.types";
 import { HashedStore } from "./hashed_store";
 
@@ -17,22 +18,22 @@ describe(HashedStore.name, () => {
   beforeEach(() => store = new HashedStore((id: Item["id"]) => id[0]))
 
   describe(HashedStore.prototype.get.name, () => {
-    it("Not exists", () => expect(store
+    it("Not exists", () => expectTs(store
       .get(id1)
     ).toBeUndefined())
 
-    it("Exists", () => expect(store
+    it("Exists", () => expectTs(store
       .set(id1, item1)
       .get(id1)
     ).toBe(item1))
   })
 
   describe(HashedStore.prototype.has.name, () => {
-    it("false", () => expect(store
+    it("false", () => expectTs(store
       .has(id1)
     ).toBe(false))
 
-    it("true", () => expect(store
+    it("true", () => expectTs(store
       .set(id1, item1)
       .has(id1)
     ).toBe(true))
@@ -40,12 +41,12 @@ describe(HashedStore.name, () => {
 
 
   describe(HashedStore.prototype.set.name, () => {
-    it("Create", () => expect(store
+    it("Create", () => expectTs(store
       .set(id1, item1)
       .get(id1)
     ).toBe(item1))
 
-    it("Update", () => expect(store
+    it("Update", () => expectTs(store
       .set(id1, item1)
       .set(id1, item2)
       .get(id1)
@@ -53,14 +54,14 @@ describe(HashedStore.name, () => {
   })
 
   describe(HashedStore.prototype.delete.name, () => {
-    it("On empty", () => expect(store
+    it("On empty", () => expectTs(store
       .delete(id1))
     .toBe(false))
 
     it("deleting", () => {
       store.set(id1, item1)
 
-      expect([
+      expectTs([
         store.delete(id1),
         store.delete(id1)
       ]).toStrictEqual([
@@ -75,7 +76,7 @@ describe(HashedStore.name, () => {
       store.delete(id1)
       store.delete(id2)
       //@ts-expect-error
-      expect(store.store.size).toBe(0)
+      expectTs(store.store.size).toBe(0)
     })  
   })
 
@@ -85,6 +86,6 @@ describe(HashedStore.name, () => {
     store.set(id1, item1).set(id2, item2)
     .forEach(value => values.push(value))
 
-    expect(values).toStrictEqual([item1, item2])
+    expectTs(values).toStrictEqual([item1, item2])
   })
 })

@@ -1,3 +1,4 @@
+import { expectTs } from "../jest";
 import type { Arg1 } from "../types/fn.types";
 import { appendVirtuals } from "./virtuals-append";
 
@@ -22,7 +23,7 @@ describe(appendVirtuals.name, () => {
     it("basic", () => {
       const obj = appendVirtuals({"a": 1} as Item, desc)
 
-      expect([
+      expectTs([
         obj.b,
         (
           obj.b += 1,
@@ -34,19 +35,19 @@ describe(appendVirtuals.name, () => {
 
     it("loop of get", () => {
       const obj = appendVirtuals({} as Item, desc)
-      expect(obj.a).toBe(undefined)
+      expectTs(obj.a).toBe(undefined!)
     })
 
     it("loop of set", () => {
       const obj = appendVirtuals({} as Item, desc)
       obj.a = 1
-      expect(obj.a).toBe(undefined)
+      expectTs(obj.a).toBe(undefined!)
     })
 
     it("copyable", () => {
       const source = appendVirtuals({"a": 1} as Item, desc)
       , target = {...source}
-      expect(target).toStrictEqual({
+      expectTs(target).toStrictEqual({
         "a": 1,
         "b": 2,
       })
@@ -66,7 +67,7 @@ describe(appendVirtuals.name, () => {
     it("demo", () => {
       //@ts-expect-error //TODO Fix Types of property 'a' are incompatible. Type 'undefined'
       const obj = appendVirtuals({"a": 1} as Item, desc)
-      expect([
+      expectTs([
         obj.b,
         (
           obj.b = 4,
