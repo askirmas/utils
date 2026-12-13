@@ -1,30 +1,29 @@
 import { expectTs } from "../jest"
-import { isUncovered, makeUncovered } from "./uncovered"
 import { fallbackUncovered } from "./uncovered_fallback"
+import { ifUncovered } from "./uncovered_if"
+import { makeUncovered } from "./uncovered_make"
 
 describe(fallbackUncovered.name, () => {
   it("example", () => {
-    //@ts-expe ct-error No idea yet
     const sizeOf = fallbackUncovered(arrayLength, setSize)
-    , res = {
+    expectTs({
       "array": sizeOf([1]),
       "set": sizeOf(new Set([1])),
-      "string": isUncovered(sizeOf(
+      "string": ifUncovered(sizeOf(
         //@ts-expect-error
         "abc"
-      )),
-    }
-
-    expectTs(res).toStrictEqual({
+      ), -1),
+    }).toStrictEqual({
       "array": 1,
       "set": 1,
-      "string": true,
+      "string": -1,
     })
   })
 
-  it("example with value", () => {
+  it("example with value at last", () => {
     const sizeOf = fallbackUncovered(arrayLength, setSize, -1)
-    , res = {
+
+    expectTs({
       "array": sizeOf([1]),
       "set": sizeOf(new Set([1])),
       "string": sizeOf(
@@ -32,13 +31,23 @@ describe(fallbackUncovered.name, () => {
         "abc"
       ),
       "no arg": sizeOf()
-    }
-
-    expectTs(res).toStrictEqual({
+    }).toStrictEqual({
       "array": 1,
       "set": 1,
       "string": -1,
       "no arg": -1,
+    })
+  })
+
+  it("until first value", () => {
+    const sizeOf = fallbackUncovered(arrayLength, -1, setSize, -2)
+
+    expectTs({
+      "array": sizeOf([1]),
+      "set": sizeOf(new Set([1])),
+    }).toStrictEqual({
+      "array": 1,
+      "set": -1,
     })
   })
 

@@ -1,39 +1,49 @@
 import { Fn } from "../types/fn.types"
-import { isUncovered } from "./uncovered"
+import { isUncovered } from "./uncovered_is"
 
 export {
   fallbackUncovered
 }
 
-// function fallUncovered<F1 extends Fn, F2 extends Fn>(fn: F1, fallFn: F2): F1&F2&((...args: Parameters<F1>|Parameters<F2>) => ReturnType<F1>|ReturnType<F2>)
-// function fallUncovered<Fns extends Fn[]>(...fns: Fns): ToInter<Fns> & ((...args: Parameters<Fns[number]>) => ReturnType<Fns[number]>)
-function fallbackUncovered<Args extends any[]>(...fns: Args): ToInter<ToFns<Args>> & ((...args: Parameters<ToFns<Args>[number]>) => ReturnType<ToFns<Args>[number]>)
+function fallbackUncovered<Fns extends Fn[]>(...fns: Fns)
+: ToInter<Fns> & ((...args: Parameters<Fns[number]>) => ReturnType<Fns[number]>)
+function fallbackUncovered<Args extends any[]>(
+  ...fns: Args //& FnExcepLast<Args>
+): ToInter<ToFns<Args>>
+& ((...args: Parameters<ToFns<Args>[number]>) => ReturnType<ToFns<Args>[number]>)
 function fallbackUncovered() {
   const fns = arguments
   , {length} = fns
 
   const fnWithFallback = function() {
-    let last = undefined
+    let lastUncovered = undefined
     for (let f = 0; f < length; f++) {
       const fn = fns[f]
       , res = typeof fn === "function" ? fn.apply(undefined, arguments)
       : fn
       
       if (isUncovered(res)) {
-        last = res
+        lastUncovered = res
         continue
       }
 
       return res
     }
 
-    return last
+    return lastUncovered
   } as any
 
   return fnWithFallback
 }
 
-type ToInter<T extends any[]> = T extends never [] ? any
+// type FnExcepLast<T extends any[]> = T extends never[] ? never
+// : T extends [infer T1] ? T1
+// : T extends [infer T1, ...infer Etc] ? (
+//   T1 extends Fn ? T1 & ToInter<Etc> : never
+// )
+// : never
+
+type ToInter<T extends any[]> = T extends never[] ? any
 : T extends [infer T1] ? T1
 : T extends [infer T1, ...infer Etc] ? T1 & ToInter<Etc>
 : never

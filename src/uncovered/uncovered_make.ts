@@ -1,24 +1,18 @@
 import { Require } from "../ts-utils.types"
+import { uncoveredMap } from "./uncovered_core"
+import { UncoveredError } from "./uncovered_error"
 
 export {
-  isUncovered,
-  makeUncovered,
-  uncoveredCause,
-  uncoveredGlobal
+  makeUncovered
 }
 
 type Uncovered = {
   "_cause": any // TODO Redundant?
 }
 
-//@ts-expect-error For "cause" without override
-class UncoveredError extends Error implements Require<Error, "cause"> {
-}
-
 const {create: $create} = Object
 
-const uncoveredMap = new WeakMap<any, any>()
-, proxyBase = {
+const proxyBase = {
   "_cause": undefined as any,
   get(this: any, _: unknown, prop) {
     return prop === "then" ? undefined
@@ -37,8 +31,6 @@ const uncoveredMap = new WeakMap<any, any>()
   set: throwError,
   setPrototypeOf: throwError,
 } satisfies Require<ProxyHandler<{}>> & Uncovered
-, uncoveredGlobal = makeUncovered()
-uncoveredMap.set(uncoveredGlobal, "Uncovered Global")
 
 function makeUncovered(reason: string|Error = "Uncovered") {
   const obj = $create(proxyBase)
@@ -49,25 +41,11 @@ function makeUncovered(reason: string|Error = "Uncovered") {
   // Redundant?
   obj._cause = cause
 
-  const uncovered = new Proxy(nop, obj)
+  const uncovered = new Proxy(uncoveredBase, obj)
 
   uncoveredMap.set(uncovered, cause)
 
   return uncovered as never
-}
-
-function isUncovered<T>(arg: T): boolean {
-  const is = uncoveredMap.has(arg)
-  return is
-}
-
-function uncoveredCause<T>(arg: T) {
-  const cause = uncoveredMap.get(arg)
-
-  if (cause !== undefined)
-    return cause
-
-  return isUncovered(arg) || undefined
 }
 
 function throwError(this: Uncovered): any {
@@ -76,4 +54,4 @@ function throwError(this: Uncovered): any {
   })
 }
 
-function nop() {}
+function uncoveredBase() {}

@@ -1,6 +1,7 @@
 import { sleep } from "../async/sleep"
 import { invoke } from "../fn"
-import { isUncovered, makeUncovered, uncoveredCause } from "./uncovered"
+import { isUncovered } from "./uncovered_is"
+import { makeUncovered } from "./uncovered_make"
 
 describe(makeUncovered.name, () => {
   describe("no error", () => {
@@ -71,23 +72,4 @@ describe(makeUncovered.name, () => {
       return probe[0]
     }
   })
-})
-
-describe(uncoveredCause.name, () => {
-  it("example", () => {
-    const uncovered = fn()
-    , cause = uncoveredCause(uncovered)
-
-    expect(cause).toMatchObject({
-      "stack": expect.stringContaining(` ${fn.name} `)
-    })
-
-    function fn() {return makeUncovered("idk")}
-  })
-
-  it("string, not uncovered", () => expect(uncoveredCause(
-    "abc"
-  )).toBe(
-    undefined
-  ))
 })
