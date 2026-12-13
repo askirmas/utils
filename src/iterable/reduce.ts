@@ -1,4 +1,4 @@
-import { unknown } from "../unknown"
+import { uncoveredGlobal } from "../uncovered"
 
 export {
   reduce
@@ -20,7 +20,7 @@ function reduce<T, R>(
   fn: (acc: R, item: T, i: number) => R,
   acc: R
 ): R {
-  let r: any = unknown
+  let r: any = uncoveredGlobal
   if (source && typeof source === "object") {
     if (Symbol.asyncIterator in source)
       r = reduceAsync(source, fn, acc)
@@ -32,7 +32,7 @@ function reduce<T, R>(
       r = reduceArrayLike(source, fn, acc)
   }
 
-  if (r === unknown)
+  if (r === uncoveredGlobal)
     return fn(acc, source as T, 0)
 
   return r as R
@@ -77,7 +77,7 @@ function reduceArrayLike<T, R>(
   const {length} = arr
 
   if (typeof length !== "number")
-    return unknown
+    return uncoveredGlobal
 
   for (let i = 0; i < length; i++)
     acc = fn(acc, arr[i], i)
