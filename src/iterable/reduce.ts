@@ -7,7 +7,7 @@ const unknown: unique symbol = Symbol("unknown")
 function reduce<T, R>(source: ArrayLike<T>, fn: (acc: R, item: T, i: number) => R, acc: R): R
 function reduce<T, R>(source: Iterable<T>, fn: (acc: R, item: T, i: number) => R, acc: R): R
 function reduce<T, R>(source: AsyncIterable<T>, fn: (acc: R, item: T, i: number) => R, acc: R): Promise<R>
-/** @deprecated Fallback */
+// Fallback
 function reduce<T, R>(source: T, fn: (acc: R, item: T, i: number) => R, acc: R): R 
 function reduce<T, R>(
   source: Iterable<T>|AsyncIterable<T>|ArrayLike<T>,

@@ -2,11 +2,13 @@ import { expect } from "@jest/globals"
 import type {
   Dict,
   OptionalKeys,
-  RequiredKeys
+  Replace,
+  RequiredKeys,
 } from "./ts-utils.types"
 
 export {
-  expectInRange
+  expectInRange,
+  expectTs
 }
 export type {
   ExpectShape
@@ -24,4 +26,13 @@ function expectInRange(n: number, min: number, max: number) {
     case n > max:
       expect(n).toBeLessThan(max)
   }
+}
+
+function expectTs<T>(probe: T) {
+  const statement = expect(probe)
+  return statement as Replace<typeof statement, {
+    "toStrictEqual": (exp: T) => ReturnType<typeof statement.toStrictEqual>
+    "toEqual": (exp: T) => ReturnType<typeof statement.toStrictEqual>
+    "toBe": (exp: T) => ReturnType<typeof statement.toStrictEqual>
+  }>
 }
